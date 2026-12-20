@@ -368,6 +368,7 @@ const T=SEC.t;T.rows=T.rows.filter(r=>!/^cT/.test(r.k));
 T.rows.unshift({k:"cT1 of cT2",v:"Op MRI beperkt te onderscheiden",src:"ra_rectum"});
 T.one="";T.warn="• Vermeld bij cT4a en cT4b de MRF-status óók apart";T.warnCite={src:"crc_rectum"};const secf=T.figs.map(f=>f.id);T.figs=[];const st=PRIMARY.find(x=>x.id==="t");st.figs=["san11",...st.figs.filter(f=>f!=="san11"),...secf];st.lookFirst=1;st.sumh="Categorieën";st.crith="Aanvullend";
 st.sum=[["cT1","submucosa; muscularis propria intact",0,"ra_rectum"],["cT2","in muscularis propria; buitenrand intact",0,"ra_rectum"],["cT3a","< 1 mm extramuraal",0,"crc_rectum"],["cT3b","1–5 mm extramuraal",0,"crc_rectum"],["cT3c","> 5–15 mm extramuraal",0,"crc_rectum"],["cT3d","> 15 mm extramuraal",0,"crc_rectum"],["cT4a","visceraal peritoneum (alleen contact is géén cT4a)",0,"ajr_2025"],["cT4b","orgaan, bekkenzijwand, externe sfincter, m. puborectalis of m. levator ani",0,"crc_rectum"]];}
+if(ALLF.es1loc)ALLF.es1loc.cap="Sigmoid take-off als grens; hoogte vanaf ARJ langs het midden van het lumen.";
 let S=window.claude?.hot?.data??null;
 if(!S||typeof S!=="object"||!Object.keys(S).length){try{S=JSON.parse(localStorage.getItem("rcmri3")||"null")}catch(e){}}
 S={tr:null,cur:0,done:{},img:0,...(S&&typeof S==="object"?S:{})};
