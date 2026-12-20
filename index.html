@@ -334,20 +334,20 @@ const C=SEC.cn;
 {const r=R("cn","< 5 mm");if(r){r.v="CRC: benigne, tenzij mucineus · ESGAR (2018, bevestigd 2026): verdacht bij alle 3 criteria";r.src="crc_rectum";r.src2="esgar_2026a"}}
 {const r=R("cn","5–8 mm");if(r){r.v="ESGAR: verdacht bij ≥ 2 van 3 criteria. CRC kent geen vaste 5–8 mm-categorie (ESGAR-criteria of Node-RADS)";r.src="esgar_2018";r.src2="crc_rectum"}}
 {const r=R("cn","≥ 9 mm / mucineus");if(r){r.v="≥ 9 mm: altijd verdacht (ESGAR) · mucineus: altijd verdacht, ongeacht grootte";r.src="esgar_2018";r.src2="crc_rectum"}}
-{const r=R("cn","TD meetellen");if(r){r.k="TD en cN";r.v="ESGAR telt TD mee voor cN; TNM 9.1 noteert TD apart (zie Tumordeposities)";r.src2="uicc_9_2027"}}
+{const r=R("cn","TD meetellen");if(r){r.k="TD en cN";r.v="ESGAR (leidend): TD tellen mee voor cN. TNM 9.1 noteert TD apart (zie Tumordeposities)";r.src2="uicc_9_2027"}}
 SUM.cn=[["< 5 mm","CRC benigne · ESGAR verdacht bij 3/3"],["5–8 mm","ESGAR: verdacht bij ≥ 2 van 3"],["≥ 9 mm","altijd verdacht",1],["Mucineus","altijd verdacht",1]];
 /* 16: TD */
-SEC.td.warn="• Beschrijf TD apart in verslag en conclusie\n• N1c (alleen TD, geen klieren) is op MRI niet betrouwbaar vast te stellen\n• TD op ≤ 1 mm van de MRF = MRF+";SEC.td.warnCite={src:"esgar_2026a"};
+SEC.td.warn="• Tel TD mee met de klieren voor de cN-categorie\n• Beschrijf TD apart in verslag en conclusie\n• N1c (alleen TD, geen klieren) is op MRI niet betrouwbaar vast te stellen\n• TD op ≤ 1 mm van de MRF = MRF+";SEC.td.warnCite={src:"esgar_2026a"};
 SEC.td.one="Onregelmatige nodulus langs een vene, los van de tumor · apart beschrijven";
 const P=id=>PRIMARY.find(x=>x.id===id),Q=id=>RESTAGE.find(x=>x.id===id);
-P("td").diff={h:"Tumordeposities: ESGAR 2026 en TNM 9.1 verschillen",a:["ESGAR 2026","TD tellen mee met de klieren voor cN (zoals TNM 8)","esgar_2026a"],b:["TNM 9.1","TD = aparte stadiumdescriptor, ook naast positieve klieren","uicc_9_2027"],n:"We volgen TNM 9.1: noteer TD apart. Vermeld in het verslag dat cN volgens ESGAR inclusief TD hoger kan uitvallen."};
-P("cn").one="TNM: UICC-9.1 (2027). Verdachte klieren per ESGAR; zekerheid: zeker cN0 · mogelijk cN+ · zeker cN+.";
-P("cn").diff={h:"Klier < 5 mm: CRC en ESGAR verschillen",a:["CRC-richtlijn","Benigne, tenzij mucineus","crc_rectum"],b:["ESGAR 2018 / 2026","Verdacht bij alle 3 criteria (rond, irregulair, heterogeen)","esgar_2018"],n:"Kleine klier met alle 3 criteria: ESGAR = verdacht, CRC = benigne. Benoem dit in het verslag."};
+P("td").diff={h:"Tumordeposities: ESGAR 2026 en TNM 9.1 verschillen",a:["ESGAR 2026 (leidend)","TD tellen mee met de klieren voor cN (zoals TNM 8)","esgar_2026a"],b:["TNM 9.1","TD = aparte stadiumdescriptor, ook naast positieve klieren","uicc_9_2027"],n:"Volg ESGAR: tel TD mee voor cN en beschrijf TD apart. Benoem in het verslag dat TNM 9.1 TD als aparte descriptor noteert, waardoor cN volgens TNM lager kan uitvallen."};
+P("cn").one="Volg ESGAR 2026; benoem TNM 9.1 (UICC, 2027) expliciet waar die afwijkt. Zekerheid: zeker cN0 · mogelijk cN+ · zeker cN+.";
+P("cn").diff={h:"Klier < 5 mm: CRC en ESGAR verschillen",a:["ESGAR 2018 / 2026 (leidend)","Verdacht bij alle 3 criteria (rond, irregulair, heterogeen)","esgar_2018"],b:["CRC-richtlijn","Benigne, tenzij mucineus","crc_rectum"],n:"Kleine klier met alle 3 criteria: volg ESGAR (verdacht). Benoem in het verslag dat de CRC-richtlijn hem benigne noemt."};
 P("lpln").diff={h:"Liesklieren: ESGAR 2026 en TNM 9.1 verschillen",a:["ESGAR 2026 (leidend)","N alleen als de tumor het anaalkanaal onder de linea dentata ingroeit, anders M1","esgar_2026a"],b:["TNM 9.1","N bij 'laag rectumcarcinoom', zonder grens","uicc_9_2027"],n:"Distale tumor boven de linea dentata: ESGAR = M1, TNM 9.1 = N. Volg hier ESGAR en benoem het verschil in het verslag."};
-P("m").one="TNM: UICC-9.1 (2027)";
+P("m").one="Volg ESGAR 2026; benoem TNM 9.1 (UICC, 2027) expliciet waar die afwijkt.";
 /* 6: verslag */
 {const rp=P("rep");rp.sumh="Lokaal gevorderd = ten minste één van";rp.quote=[LGQ,"crc_lgrc"];rp.sum=rp.sum.map(x=>x[0]==="EMVI+"?["EMVI+","graad 3–4",1]:x);
- rp.rep=rp.rep.map(x=>x.startsWith("Conclusie")?"Conclusie: cTNM (TNM 9.1), MRF, EMVI, TD apart, laterale klieren; benoem verschillen met ESGAR":x)}
+ rp.rep=rp.rep.map(x=>x.startsWith("Conclusie")?"Conclusie volgens ESGAR: cTNM, MRF, EMVI, TD (ook apart), laterale klieren; benoem waar TNM 9.1 afwijkt":x)}
 /* 6: responscategorie */
 {const r=Q("rresp");r.look=["T2 en DWI samen: welke categorie past?"];r.rules=[["Twijfel","Twijfel of klinisch bijna complete respons: tweede restaging (MRI + endoscopie) na 6–12 weken","esgar_2026b"],["mrTRG","Niet in het gestructureerde verslag","esgar_2026b"]]}
 /* 11 + 12: ycN */
