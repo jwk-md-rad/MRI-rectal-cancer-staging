@@ -416,7 +416,7 @@ function render(focus){
  save();
 }
 const go=i=>{S.cur=Math.max(0,Math.min(TR[S.tr].steps.length-1,i));S.img=0;render(true)};
-const setImg=k=>{const ids=figsOf(TR[S.tr].steps[S.cur]);if(!ids.length)return;S.img=(k+ids.length)%ids.length;render(false)};
+const setImg=k=>{const ids=figsOf(TR[S.tr].steps[S.cur]);if(!ids.length)return;S.img=(k+ids.length)%ids.length;const bx=document.querySelector(".box");if(!bx){render(false);return}const steps=TR[S.tr].steps;bx.innerHTML=box(steps[S.cur],S.cur,steps.length);save()};
 const pick=k=>{if(S.tr!==k){S.tr=k;S.cur=0;S.img=0;S.done[k]={}}render(true)};
 document.addEventListener("click",e=>{
  const t=e.target.closest("button");if(!t)return;
