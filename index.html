@@ -111,6 +111,10 @@ h3{font:600 13px/1.2 var(--disp);color:var(--dim);letter-spacing:.02em;margin:26
 .dc .src{margin-left:0}
 .dn{margin:10px 0 0;font-weight:700;font-size:15px}
 .tiles .tsrc{margin-top:6px}.tiles .tsrc .src{margin-left:0}
+.diff.same{border-color:rgba(92,204,156,.35);background:rgba(92,204,156,.05)}.diff.same h3{color:var(--ok)}
+.crit.tnm th{font:600 13px/1.2 var(--disp);color:var(--dim);padding:6px 14px 8px 0;width:50%}
+.crit.tnm td{padding:8px 14px 8px 0}
+.crit.tnm b{font-weight:700}.crit.tnm b.ok{color:var(--ok)}.crit.tnm b.x{color:var(--amber)}.crit.tnm b.na{color:var(--mute)}
 /* footer */
 .foot{display:flex;align-items:center;gap:16px;padding:12px 22px;border-top:1px solid var(--line);background:var(--s1)}
 .back{border:1px solid var(--line);background:var(--s2);border-radius:12px;min-height:48px;padding:0 18px;font-weight:700;cursor:pointer}
@@ -369,6 +373,11 @@ T.rows.unshift({k:"cT1 of cT2",v:"Op MRI beperkt te onderscheiden",src:"ra_rectu
 T.one="";T.warn="• Vermeld bij cT4a en cT4b de MRF-status óók apart";T.warnCite={src:"crc_rectum"};const secf=T.figs.map(f=>f.id);T.figs=[];const st=PRIMARY.find(x=>x.id==="t");st.figs=["san11",...st.figs.filter(f=>f!=="san11"),...secf];st.lookFirst=1;st.sumh="Categorieën";st.crith="Aanvullend";
 st.sum=[["cT1","submucosa; muscularis propria intact",0,"ra_rectum"],["cT2","in muscularis propria; buitenrand intact",0,"ra_rectum"],["cT3a","< 1 mm extramuraal",0,"crc_rectum"],["cT3b","1–5 mm extramuraal",0,"crc_rectum"],["cT3c","> 5–15 mm extramuraal",0,"crc_rectum"],["cT3d","> 15 mm extramuraal",0,"crc_rectum"],["cT4a","visceraal peritoneum (alleen contact is géén cT4a)",0,"ajr_2025"],["cT4b","orgaan, bekkenzijwand, externe sfincter, m. puborectalis of m. levator ani",0,"crc_rectum"]];}
 if(ALLF.es1loc)ALLF.es1loc.cap="Sigmoid take-off als grens; hoogte vanaf ARJ langs het midden van het lumen.";
+{/* TNM 9.1 wijzigingen */
+const P=id=>PRIMARY.find(x=>x.id===id);
+const lp=P("lpln");lp.diff=[].concat(lp.diff||[]);lp.diff.push({same:1,h:"Obturatorklieren: ESGAR 2026 en TNM 9.1 gelijk",a:["ESGAR 2026","Regionale laterale klier (cN), net als intern iliacaal","esgar_2026a"],b:["TNM 9.1","Obturatorklieren regionaal bij rectumcarcinoom (verduidelijkt in TNM 9.1)","uicc_9_2027"],n:"Geen verschil: verdachte obturatorklier = cN, niet cM."});
+const m=P("m");m.diff=[{h:"M1c: ESGAR 2026 en TNM 9.1 verschillen",a:["ESGAR 2026","Geen onderverdeling van cM; benoem niet-regionale klieren (extern iliacaal, commune iliacaal, lies)","esgar_2026a"],b:["TNM 9.1","M1c gesplitst: M1c1 alleen peritoneaal · M1c2 peritoneaal + andere locaties","uicc_9_2027"],n:"ESGAR doet hier geen uitspraak: gebruik de TNM 9.1-onderverdeling en benoem dat het TNM 9.1 is."}];
+P("rep").tnm=[["Obturatorklieren regionaal","Gelijk: regionaal (cN)","ok"],["Oppervlakkige liesklieren regionaal bij laag rectumcarcinoom (grens niet gedefinieerd)","Verschilt: alleen regionaal bij ingroei onder de linea dentata, anders cM","x"],["Tumordepositie = aparte stadiumdescriptor","Verschilt: TD tellen mee voor cN (zoals TNM 8) en apart beschrijven","x"],["M1c gesplitst in M1c1 (alleen peritoneaal) en M1c2 (peritoneaal + elders)","Geen uitspraak: geen onderverdeling van cM","na"]];}
 let S=window.claude?.hot?.data??null;
 if(!S||typeof S!=="object"||!Object.keys(S).length){try{S=JSON.parse(localStorage.getItem("rcmri3")||"null")}catch(e){}}
 S={tr:null,cur:0,done:{},img:0,...(S&&typeof S==="object"?S:{})};
@@ -394,7 +403,7 @@ function sheet(st,i){
   w=`<div class="warn"><b>Let op</b>${head?`<p style="margin:0 0 4px">${esc(head)}</p>`:""}${parts.length?`<ul>${parts.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`:""}${badge(sec.warnCite?.src)}${badge(sec.warnCite?.src2)}</div>`}
  const head=`<div class="num" aria-hidden="true">${String(i+1).padStart(2,"0")}</div><h1>${esc(st.t)}</h1>${one&&(st.one||!SUM[st.sec]||st.sum)?`<p class="one">${esc(one)}</p>`:""}${st.seq?`<div class="seq">${st.seq.map(x=>`<span>${esc(x)}</span>`).join("")}</div>`:""}`;
  const T=t?`<div>${t}${st.quote?`<p class="q">“${esc(st.quote[0])}”${badge(st.quote[1])}</p>`:""}</div>`:"";
- const D=st.diff?`<div class="diff"><h3>${esc(st.diff.h)}</h3><div class="dc">${[st.diff.a,st.diff.b].map(c=>`<div><i>${esc(c[0])}</i><p>${esc(c[1])}</p>${badge(c[2])}</div>`).join("")}</div><p class="dn">${esc(st.diff.n)}</p></div>`:"";
+ const D=[].concat(st.diff||[]).map(d=>`<div class="diff${d.same?" same":""}"><h3>${esc(d.h)}</h3><div class="dc">${[d.a,d.b].map(c=>`<div><i>${esc(c[0])}</i><p>${esc(c[1])}</p>${badge(c[2])}</div>`).join("")}</div><p class="dn">${esc(d.n)}</p></div>`).join("")+(st.tnm?`<div class="diff"><h3>TNM 9.1 (UICC-9.1.2027): wat is nieuw, en wat zegt ESGAR 2026?</h3><table class="crit tnm"><thead><tr><th>Nieuw in TNM 9.1</th><th>ESGAR 2026</th></tr></thead><tbody>${st.tnm.map(r=>`<tr><td>${esc(r[0])}</td><td><b class="${r[2]}">${esc(r[1])}</b></td></tr>`).join("")}</tbody></table><p class="q" style="margin-top:8px">Volg ESGAR; benoem TNM 9.1 waar het afwijkt.${badge("uicc_9_2027")}${badge("esgar_2026a")}</p></div>`:"");
  const L=st.rep?`<div><h3>Moet in het verslag</h3><ul class="look">${st.rep.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div>`:st.look?.length?`<div><h3>Wat beoordeel je</h3><ul class="look">${st.look.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div>`:"";
  const C=rows.length?`<div><h3>${esc(st.crith||"Criteria")}</h3><table class="crit"><tbody>${rows.map(r=>`<tr><th scope="row">${esc(r[0])}</th><td>${esc(r[1])}${badge(r[2])}${badge(r[3])}</td></tr>`).join("")}</tbody></table></div>`:"";
  const body=st.lookFirst?[L,T,D,C,w]:[T,D,L,C,w];
