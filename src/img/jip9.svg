@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 676 360" font-family="system-ui,-apple-system,Segoe UI,sans-serif">
+  <rect width="676" height="360" fill="#ffffff"/>
+  <text x="20" y="26" font-size="14" font-weight="650" fill="#1c1e21">Niveau 2/4 · Midden bekken (blaas / m. obturatorius internus)</text>
+  <text x="20" y="44" font-size="11.5" fill="#b43c35">Valkuil: benigne ogende langwerpige klier direct dorsaal van distale EIV negeren</text>
+
+  <ellipse cx="320" cy="195" rx="255" ry="128" fill="#f7f7f5" stroke="#d8d8d2" stroke-width="1.5"/>
+  <!-- Bladder anterior -->
+  <ellipse cx="320" cy="148" rx="74" ry="44" fill="#eef4fb" stroke="#b9cbe2" stroke-width="1.2"/>
+  <text x="320" y="152" text-anchor="middle" font-size="11" fill="#526a87">Blaas</text>
+  <!-- Mesorectum / rectum posterior -->
+  <ellipse cx="320" cy="248" rx="68" ry="42" fill="#f0f0ec" stroke="#b8b8b0" stroke-dasharray="4 3"/>
+  <circle cx="320" cy="252" r="20" fill="#e2e2dc" stroke="#9a9a92"/>
+  <text x="320" y="256" text-anchor="middle" font-size="10" fill="#4b5563">Rectum</text>
+  <!-- IOM lateral muscles -->
+  <path d="M 118 145 Q 146 165 148 225 L 122 248 Q 98 205 118 145 Z" fill="#e8e8e3" stroke="#bdbdb5"/>
+  <path d="M 522 145 Q 494 165 492 225 L 518 248 Q 542 205 522 145 Z" fill="#e8e8e3" stroke="#bdbdb5"/>
+  <text x="115" y="205" text-anchor="end" font-size="10" fill="#6b7280">IOM</text>
+  <text x="525" y="205" font-size="10" fill="#6b7280">IOM</text>
+
+  <!-- RIGHT (left on screen) -->
+  <path d="M 142 108 Q 168 102 180 124 Q 180 148 158 152 Q 138 148 136 128 Z" fill="rgba(208,78,72,.20)" stroke="#c94a44" stroke-width="1.6"/>
+  <path d="M 150 156 L 178 158 L 182 222 L 152 226 Z" fill="rgba(56,152,102,.22)" stroke="#318a5b" stroke-width="1.6"/>
+  <path d="M 182 192 L 222 214 L 228 262 L 184 246 Z" fill="rgba(52,118,214,.20)" stroke="#2e6ec8" stroke-width="1.6"/>
+
+  <!-- LEFT (right on screen) -->
+  <path d="M 498 108 Q 472 102 460 124 Q 460 148 482 152 Q 502 148 504 128 Z" fill="rgba(208,78,72,.20)" stroke="#c94a44" stroke-width="1.6"/>
+  <path d="M 490 156 L 462 158 L 458 222 L 488 226 Z" fill="rgba(56,152,102,.22)" stroke="#318a5b" stroke-width="1.6"/>
+  <path d="M 458 192 L 418 214 L 412 262 L 456 246 Z" fill="rgba(52,118,214,.20)" stroke="#2e6ec8" stroke-width="1.6"/>
+
+  <!-- Vessels -->
+  <circle cx="154" cy="118" r="5.5" fill="#d9534f"/><circle cx="162" cy="134" r="6.5" fill="#4a89dc"/>
+  <circle cx="192" cy="222" r="5" fill="#d9534f"/><circle cx="195" cy="236" r="6" fill="#4a89dc"/>
+  <circle cx="486" cy="118" r="5.5" fill="#d9534f"/><circle cx="478" cy="134" r="6.5" fill="#4a89dc"/>
+  <circle cx="448" cy="222" r="5" fill="#d9534f"/><circle cx="445" cy="236" r="6" fill="#4a89dc"/>
+
+  <!-- Benign elongated LN just posterior to distal EIV (pitfall callout!) -->
+  <ellipse cx="480" cy="158" rx="9" ry="5" transform="rotate(-18 480 158)" fill="#ffffff" stroke="#b43c35" stroke-width="1.8"/>
+  <line x1="518" y1="158" x2="493" y2="158" stroke="#b43c35" stroke-width="1.8"/>
+  <polygon points="493,158 500,154 500,162" fill="#b43c35"/>
+  <text x="524" y="155" font-size="10" font-weight="650" fill="#b43c35">Langwerpige klier</text>
+  <text x="524" y="168" font-size="9.5" fill="#6b7280">dorsaal dist. EIV = negeren</text>
+
+  <!-- Labels -->
+  <text x="165" y="194" text-anchor="middle" font-size="10" font-weight="600" fill="#2e7d52">Obturator</text>
+  <text x="165" y="207" text-anchor="middle" font-size="9" fill="#4b5563">(ObV)</text>
+  <text x="206" y="280" text-anchor="middle" font-size="10" font-weight="600" fill="#2563eb">Intern iliacaal</text>
+  <text x="206" y="292" text-anchor="middle" font-size="9" fill="#6b7280">(IIA/IIV · vesicale vaten)</text>
+
+  <text x="34" y="198" font-size="11" font-weight="600" fill="#9ca3af">R</text>
+  <text x="606" y="198" text-anchor="end" font-size="11" font-weight="600" fill="#9ca3af">L</text>
+
+  <rect x="20" y="332" width="12" height="12" rx="2" fill="rgba(208,78,72,.28)" stroke="#c94a44"/>
+  <text x="38" y="342" font-size="11" fill="#4b5563">Extern iliacaal</text>
+  <rect x="135" y="332" width="12" height="12" rx="2" fill="rgba(56,152,102,.28)" stroke="#318a5b"/>
+  <text x="153" y="342" font-size="11" fill="#4b5563">Obturator (tussen IOM &amp; IIA/IIV)</text>
+  <rect x="355" y="332" width="12" height="12" rx="2" fill="rgba(52,118,214,.26)" stroke="#2e6ec8"/>
+  <text x="373" y="342" font-size="11" fill="#4b5563">Intern iliacaal (mediaal van IIA/IIV)</text>
+</svg>

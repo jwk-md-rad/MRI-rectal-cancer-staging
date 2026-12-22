@@ -1,0 +1,113 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 430" font-family="system-ui,-apple-system,Segoe UI,sans-serif">
+  <rect width="680" height="430" fill="#ffffff"/>
+  <text x="20" y="26" font-size="14" font-weight="650" fill="#1c1e21">Centrale klieren · D3 (N) vs. para-aortaal / parailiacaal (M1)</text>
+  <text x="20" y="44" font-size="11.5" fill="#6b7280">Klier bij origo a. mesenterica inferior (AMI) = locoregionaal · naast aorta of langs a. iliaca communis / externa = M1</text>
+
+  <!-- ===== Left panel: coronal schema ===== -->
+  <text x="20" y="70" font-size="11" font-weight="600" fill="#4b5563">Coronaal (vooraanzicht)</text>
+  <text x="34" y="98" font-size="11" font-weight="600" fill="#9ca3af">R</text>
+  <text x="372" y="98" text-anchor="end" font-size="11" font-weight="600" fill="#9ca3af">L</text>
+
+  <!-- vertebral level marks -->
+  <line x1="60" y1="134" x2="104" y2="134" stroke="#d8d8d2" stroke-dasharray="3 3"/>
+  <text x="60" y="130" font-size="10" fill="#9ca3af">L3</text>
+  <line x1="60" y1="238" x2="104" y2="238" stroke="#d8d8d2" stroke-dasharray="3 3"/>
+  <text x="60" y="234" font-size="10" fill="#9ca3af">L4</text>
+
+  <!-- Aorta -->
+  <path d="M 186 80 L 214 80 L 214 236 L 200 246 L 186 236 Z" fill="#ecece8" stroke="#9a9a92" stroke-width="1.3"/>
+  <text x="200" y="76" text-anchor="middle" font-size="10.5" fill="#4b5563">Aorta</text>
+  <!-- Common iliac arteries -->
+  <path d="M 192 240 L 134 306" stroke="#9a9a92" stroke-width="9" stroke-linecap="round" fill="none"/>
+  <path d="M 208 240 L 266 306" stroke="#9a9a92" stroke-width="9" stroke-linecap="round" fill="none"/>
+  <!-- External / internal iliac -->
+  <path d="M 134 306 L 92 386" stroke="#9a9a92" stroke-width="6.5" stroke-linecap="round" fill="none"/>
+  <path d="M 134 306 L 142 382" stroke="#9a9a92" stroke-width="5" stroke-linecap="round" fill="none"/>
+  <path d="M 266 306 L 308 386" stroke="#9a9a92" stroke-width="6.5" stroke-linecap="round" fill="none"/>
+  <path d="M 266 306 L 258 382" stroke="#9a9a92" stroke-width="5" stroke-linecap="round" fill="none"/>
+
+  <!-- Rectum + mesorectum -->
+  <ellipse cx="200" cy="372" rx="44" ry="34" fill="#f7f7f5" stroke="#b8b8b0" stroke-dasharray="4 3" stroke-width="1.2"/>
+  <ellipse cx="200" cy="376" rx="22" ry="17" fill="#e2e2dc" stroke="#9a9a92"/>
+  <text x="200" y="380" text-anchor="middle" font-size="9.5" fill="#4b5563">Rectum</text>
+
+  <!-- IMA -> left colic / sigmoid -> superior rectal artery -->
+  <path d="M 213 132 Q 246 150 254 186 Q 262 222 244 262 Q 226 300 212 352" stroke="#7d8590" stroke-width="3.2" fill="none" stroke-linecap="round"/>
+  <path d="M 246 160 Q 290 150 330 132" stroke="#7d8590" stroke-width="2" fill="none" stroke-linecap="round"/>
+  <path d="M 258 212 Q 300 214 336 228" stroke="#7d8590" stroke-width="2" fill="none" stroke-linecap="round"/>
+  <text x="334" y="128" font-size="9.5" fill="#6b7280">a. colica sinistra</text>
+  <text x="340" y="232" font-size="9.5" fill="#6b7280">aa. sigmoideae</text>
+  <text x="262" y="282" font-size="9.5" fill="#6b7280">a. rectalis superior</text>
+
+  <!-- Nodes: regional (green) -->
+  <circle cx="224" cy="138" r="7" fill="rgba(56,152,102,.30)" stroke="#318a5b" stroke-width="1.8"/>
+  <circle cx="253" cy="196" r="5.5" fill="rgba(56,152,102,.30)" stroke="#318a5b" stroke-width="1.6"/>
+  <circle cx="236" cy="290" r="5" fill="rgba(56,152,102,.30)" stroke="#318a5b" stroke-width="1.6"/>
+  <circle cx="178" cy="362" r="4.5" fill="rgba(56,152,102,.30)" stroke="#318a5b" stroke-width="1.5"/>
+  <circle cx="224" cy="360" r="4.5" fill="rgba(56,152,102,.30)" stroke="#318a5b" stroke-width="1.5"/>
+  <circle cx="150" cy="352" r="4.5" fill="rgba(56,152,102,.30)" stroke="#318a5b" stroke-width="1.5"/>
+  <circle cx="250" cy="352" r="4.5" fill="rgba(56,152,102,.30)" stroke="#318a5b" stroke-width="1.5"/>
+
+  <!-- Nodes: non-regional (red) -->
+  <circle cx="174" cy="104" r="6" fill="rgba(208,78,72,.22)" stroke="#c94a44" stroke-width="1.6"/>
+  <circle cx="228" cy="96" r="6" fill="rgba(208,78,72,.22)" stroke="#c94a44" stroke-width="1.6"/>
+  <circle cx="174" cy="196" r="6" fill="rgba(208,78,72,.22)" stroke="#c94a44" stroke-width="1.6"/>
+  <circle cx="148" cy="270" r="6" fill="rgba(208,78,72,.22)" stroke="#c94a44" stroke-width="1.6"/>
+  <circle cx="252" cy="262" r="6" fill="rgba(208,78,72,.22)" stroke="#c94a44" stroke-width="1.6"/>
+  <circle cx="98" cy="356" r="5.5" fill="rgba(208,78,72,.22)" stroke="#c94a44" stroke-width="1.6"/>
+  <circle cx="302" cy="356" r="5.5" fill="rgba(208,78,72,.22)" stroke="#c94a44" stroke-width="1.6"/>
+
+  <!-- Labels -->
+  <line x1="231" y1="140" x2="290" y2="170" stroke="#318a5b" stroke-width="1"/>
+  <text x="292" y="168" font-size="10.5" font-weight="650" fill="#2e7d52">D3 · origo AMI → N</text>
+  <text x="292" y="181" font-size="9.5" fill="#2e7d52">ventraal van de aorta</text>
+  <line x1="168" y1="104" x2="120" y2="104" stroke="#c94a44" stroke-width="1"/>
+  <text x="117" y="101" text-anchor="end" font-size="10.5" font-weight="650" fill="#b43c35">Para-aortaal</text>
+  <text x="117" y="114" text-anchor="end" font-size="9.5" fill="#b43c35">→ M1</text>
+  <line x1="142" y1="270" x2="104" y2="270" stroke="#c94a44" stroke-width="1"/>
+  <text x="101" y="267" text-anchor="end" font-size="10.5" font-weight="650" fill="#b43c35">A. iliaca communis</text>
+  <text x="101" y="280" text-anchor="end" font-size="9.5" fill="#b43c35">(parailiacaal) → M1</text>
+  <text x="60" y="404" font-size="9.5" fill="#b43c35">A. iliaca externa → M1</text>
+  <text x="200" y="420" text-anchor="middle" font-size="9.5" fill="#2e7d52">Mesorectaal · a. iliaca interna · obturator → N</text>
+
+  <!-- ===== Right panel: axial inset at IMA origin ===== -->
+  <rect x="420" y="58" width="244" height="274" rx="8" fill="#fbfbf9" stroke="#e6e6e2"/>
+  <text x="432" y="78" font-size="11" font-weight="600" fill="#4b5563">Axiaal · niveau origo AMI (± L3)</text>
+  <text x="432" y="100" font-size="11" font-weight="600" fill="#9ca3af">R</text>
+  <text x="652" y="100" text-anchor="end" font-size="11" font-weight="600" fill="#9ca3af">L</text>
+  <text x="542" y="100" text-anchor="middle" font-size="9.5" fill="#9ca3af">ventraal</text>
+
+  <!-- vertebral body + psoas -->
+  <path d="M 506 238 Q 542 222 578 238 L 572 268 Q 542 278 512 268 Z" fill="#e6e6e1" stroke="#b9b9b2"/>
+  <ellipse cx="486" cy="240" rx="20" ry="24" fill="#f0eeea" stroke="#d2d0c8"/>
+  <ellipse cx="598" cy="240" rx="20" ry="24" fill="#f0eeea" stroke="#d2d0c8"/>
+  <text x="542" y="259" text-anchor="middle" font-size="9" fill="#6b7280">wervel</text>
+  <!-- IVC + aorta -->
+  <ellipse cx="516" cy="202" rx="15" ry="11" fill="#dfe6f1" stroke="#8fa4c4"/>
+  <text x="516" y="205" text-anchor="middle" font-size="8.5" fill="#4b5563">VCI</text>
+  <circle cx="556" cy="204" r="14" fill="#ecece8" stroke="#9a9a92" stroke-width="1.3"/>
+  <text x="556" y="207" text-anchor="middle" font-size="8.5" fill="#4b5563">Ao</text>
+  <!-- IMA arising anteriorly, slightly to the left -->
+  <path d="M 560 190 Q 566 172 574 160" stroke="#7d8590" stroke-width="3" fill="none" stroke-linecap="round"/>
+  <circle cx="575" cy="158" r="3.2" fill="#7d8590"/>
+  <text x="590" y="146" font-size="9.5" fill="#6b7280">AMI</text>
+  <line x1="588" y1="148" x2="578" y2="155" stroke="#9ca3af" stroke-width=".8"/>
+  <!-- D3 node on IMA (green) -->
+  <circle cx="562" cy="164" r="8" fill="rgba(56,152,102,.30)" stroke="#318a5b" stroke-width="1.8"/>
+  <text x="432" y="144" font-size="10.5" font-weight="650" fill="#2e7d52">D3: vóór de aorta,</text>
+  <text x="432" y="157" font-size="10.5" font-weight="650" fill="#2e7d52">aan de AMI → N</text>
+  <line x1="514" y1="154" x2="553" y2="162" stroke="#318a5b" stroke-width="1"/>
+  <!-- para-aortic node (red): left lateral to aorta -->
+  <circle cx="584" cy="208" r="8" fill="rgba(208,78,72,.22)" stroke="#c94a44" stroke-width="1.8"/>
+  <line x1="588" y1="216" x2="620" y2="282" stroke="#c94a44" stroke-width="1"/>
+  <text x="652" y="294" text-anchor="end" font-size="10.5" font-weight="650" fill="#b43c35">Naast de aorta → para-aortaal, M1</text>
+  <text x="432" y="318" font-size="9.5" fill="#6b7280">Volg het vat: zit de klier aan de AMI-stam?</text>
+
+  <!-- Legend -->
+  <circle cx="432" cy="352" r="6" fill="rgba(56,152,102,.30)" stroke="#318a5b" stroke-width="1.6"/>
+  <text x="444" y="356" font-size="10.5" fill="#1c1e21">Regionaal → N-categorie</text>
+  <circle cx="432" cy="374" r="6" fill="rgba(208,78,72,.22)" stroke="#c94a44" stroke-width="1.6"/>
+  <text x="444" y="378" font-size="10.5" fill="#1c1e21">Niet-regionaal → M1</text>
+  <text x="420" y="404" font-size="9" fill="#9ca3af">Schema naar Richtlijn CRC (FMS) en</text>
+  <text x="420" y="416" font-size="9" fill="#9ca3af">ESGAR 2026 deel I; niet op schaal.</text>
+</svg>
