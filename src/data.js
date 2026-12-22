@@ -16,6 +16,11 @@ const SRC={
  ra:{label:"RA",full:"van Loenhout R, Zijta F, Lahaye M, Beets-Tan R, Smithuis R — Rectal Cancer MR staging. The Radiology Assistant",url:"https://radiologyassistant.nl/abdomen/rectum/rectal-cancer-mr-staging"},
  jip:{label:"Jip",full:"Prince J — RadReference, kaart Rectumcarcinoom (MRI-stadiëring)",url:"https://radreference.jfprince.com/card/rectum-mri-staging"},
  ajr:{label:"AJR '25",full:"Khasawneh H, Khatri G, Sheedy SP, et al. — MRI for Rectal Cancer: Updates and Controversies (AJR Expert Panel Narrative Review). AJR 2025;224(6):e2431523",url:"https://pmc.ncbi.nlm.nih.gov/articles/PMC12210418/"},
+ nvvr:{label:"NVvR syllabus '20",full:"Lambregts DMJ, Maas M, Beets-Tan RGH, Beets G — MRI diagnostiek bij rectumcarcinomen in het kader van de watch-and-wait behandeling: handleiding en teaching syllabus (NVvR / AVL-NKI, 2020)",url:"https://www.avl.nl/media/4342/handleiding_en_teaching_syllabus_mri_radiologie.pdf"},
+ opra:{label:"OPRA (KJR '26)",full:"Kim HY, Jang JK, Gollub MJ — MRI after total neoadjuvant therapy in rectal cancer: treatment-oriented response assessment and reporting for watch-and-wait management. Korean J Radiol 2026;27:652–659",url:"https://pmc.ncbi.nlm.nih.gov/articles/PMC13333229/"},
+ sar:{label:"SAR '23",full:"Lee S, Kassam Z, Baheti AD, et al. — Rectal cancer lexicon 2023: revised and updated consensus statement from the Society of Abdominal Radiology Colorectal and Anal Cancer Disease-Focused Panel. Abdom Radiol 2023;48:2792–2806",url:"https://pmc.ncbi.nlm.nih.gov/articles/PMC10444656/"},
+ cus23:{label:"Custers '23",full:"Custers PA, Geubels BM, Beets GL, et al. — Defining near-complete response following (chemo)radiotherapy for rectal cancer: systematic review. Br J Surg 2023;110:43–49",url:"https://cris.maastrichtuniversity.nl/ws/files/114572537/Beets_2022_Defining_near_complete_response_following.pdf"},
+ cus24:{label:"Custers '24",full:"Custers PA, Beets GL, Bach SP, et al. — An international expert-based consensus on the definition of a clinical near-complete response after neoadjuvant (chemo)radiotherapy for rectal cancer. Dis Colon Rectum 2024;67:782–795",url:"https://pubmed.ncbi.nlm.nih.gov/38701503/"},
  lam22:{label:"Lambregts '22",full:"Lambregts DMJ, Bogveradze N, Blomqvist LK, et al. — Current controversies in TNM for the radiological staging of rectal cancer and how to deal with them: results of a global online survey and multidisciplinary expert consensus. Eur Radiol 2022;32(7):4991–5003 (CC BY 4.0)",url:"https://doi.org/10.1007/s00330-022-08591-z"},
  ogura:{label:"Ogura '19",full:"Ogura A, Konishi T, Beets GL, et al. (Lateral Node Study Consortium) — Lateral nodal features on restaging MRI associated with lateral local recurrence in low rectal cancer. JAMA Surg 2019;154(9):e192172",url:"https://pmc.ncbi.nlm.nih.gov/articles/PMC6613303/"},
  smith:{label:"Smith '08",full:"Smith NJ, Barbachano Y, Norman AR, et al. — Prognostic significance of MRI-detected EMVI in rectal cancer. Br J Surg 2008;95:229–236",url:"https://doi.org/10.1002/bjs.5917"},
@@ -72,6 +77,9 @@ const FIGS={
  lam7:["Valkuil: T2-shine-through","Boven: stervormig signaal in het lumen (*) = vocht, complete respons. Onder: U-vormig signaal aan de binnenrand van de fibrose (pijlpunten) = ypT2-rest.","lam19"],
  lam8:["Valkuil: laag ADC door fibrose","Fibrose (pijlen) is donker op de ADC-map (c), maar óók laag op de b1000 (b): geen diffusierestrictie. Complete respons.","lam19"],
  es2resp:["ESGAR 2026 · luminale respons","(Bijna) complete respons · kleine resttumor · grote resttumor, en de gevolgen voor verdere stadiëring.","esgar2"],
+ jip22:["Voorbeeld · goede respons","A: vóór behandeling, wandverdikking voorwand distaal rectum. B: na CRT normale wand, zonder fibrose of rest. C: geen verhoogd signaal op b1000.","nvvr","jip"],
+ jip23:["Voorbeeld · intermediaire respons","A, B: cT3b, 8–12 uur, MRF+ op 12 uur. C: na CRT vrij homogene, licht irregulaire fibrose. D: focus van diffusierestrictie op b1000 = beperkte rest, maximaal ycT3b.","nvvr","jip"],
+ jip24:["Voorbeeld · slechte respons","A–C: grote tumor voorwand midrectum. D–F: na CRT kleiner, maar nog een solide massa op T2 (pijlen) met hoog signaal op b1000 (cirkel), nauwelijks fibrose.","nvvr","jip"],
  lam4:["ycMRF: vrij of betrokken","Boven: tumor losgekomen van de MRF, alleen dunne stranding (b) = histologisch vrij. Onder: resttumor en fibrose liggen breed tegen de MRF (d, 1–4 uur) = betrokken.","lam19"],
  lam3:["Sfincters vóór en na chemoradiatie","a: tumor groeit in de interne sfincter (pijlen). b: rest boven de anorectale overgang (omlijnd), sfincter vrij.","lam19"],
  kim4:["ycEMVI: deels respons, deels verdacht","Vóór (A, B) en na behandeling (C–F). Witte pijl: geen restrictie, histologisch celvrij mucine. Gele pijl: DWI verdacht voor vitale tumor.","kim"],
@@ -225,7 +233,7 @@ const RESTAGE=[
   ["Micro-klysma","Aanbevolen: minder susceptibiliteitsartefact op DWI","esgar2"],
   ["Stadium","ycTNM","esgar2"]]},
 
-{id:"rt2",t:"T2: fibrose of resttumor",seq:["Ax T2","Sag T2"],figs:["lam2","bog13","lam5"],
+{id:"rt2",t:"T2: fibrose of resttumor",seq:["Ax T2","Sag T2"],figs:["lam2","jip22","jip24","bog13","lam5"],
  one:"Laag signaal = fibrose · intermediair signaal = verdacht voor resttumor.",
  look:["Tumorbed: laag of intermediair signaal?","Normale tweelaagse wand?","Fibrose homogeen, of met intermediair signaal erin?","Hoogte, lengte en klokpositie van de rest, inclusief fibrose"],
  rules:[
@@ -243,17 +251,24 @@ const RESTAGE=[
   ["Laag ADC door fibrose","Donker op ADC én op hoge b-waarde: geen tumor","lam19","lam17"],
   ["Susceptibiliteit","Gas in het rectum geeft vals hoog signaal langs de wand","lam19"]]},
 
-{id:"rresp",t:"Responscategorie",seq:["T2 + DWI"],figs:["es2resp","lam10","lam2"],
+{id:"rresp",t:"Responscategorie",seq:["T2 + DWI"],figs:["es2resp","jip22","jip23","jip24","lam10"],
  one:"Watch-and-wait alleen in het MDO, samen met rectaal toucher en endoscopie.",
  tiles:[
-  ["Complete respons","homogene fibrose, geen focale diffusierestrictie",0,"esgar2"],
+  ["Complete respons","normale tweelaagse wand of homogene fibrose, geen focale restrictie",0,"esgar2"],
   ["Bijna complete respons","overwegend homogene fibrose, met of zonder kleine haardjes restrictie",0,"esgar2"],
   ["Kleine resttumor","heterogene fibrose met intermediair signaal, met of zonder focale restrictie",0,"esgar2"],
   ["Grote resttumor","solide massa met diffusierestrictie",1,"esgar2"]],
  legend:["mogelijk orgaansparing, mits geen evidente ycN+","radicale resectie waarschijnlijk (ook bij evidente ycN+)"],
  rules:[
   ["Twijfel of bijna complete respons","Tweede restaging (MRI + endoscopie) na 6–12 weken. CRC-richtlijn: na nogmaals 6 weken","esgar2","crcww"],
-  ["mrTRG","Niet in het gestructureerde verslag","esgar2"]]},
+  ["mrTRG","Alleen grove maat (goede of slechte respons), herkent een complete respons niet. Niet in het verslag","esgar2"]],
+ extraH:"Bijna complete respons: geen eenduidige definitie. Volg ESGAR; elders lees je:",
+ extra:[
+  ["CRC-richtlijn","Minimale restafwijkingen bij rectaal toucher, endoscopie en MRI, zonder evident pathologische klieren","crcww"],
+  ["OPRA-studie","T2: vooral fibrose met 1–2 puntvormige foci intermediair signaal. DWI: duidelijke regressie. Restklier ≥ 5 mm toegestaan","opra"],
+  ["SAR-lexicon","Intermediair T2-signaal bijna volledig verdwenen; diffusierestrictie duidelijk maar onvolledig in regressie","sar"],
+  ["Review (23 studies)","Wisselend: heterogene of irregulaire fibrose, klein DWI-focus, ycT2 of mrTRG 1–2","cus23"],
+  ["Expertconsensus","Tijdelijke categorie, alleen in de eerste 6 maanden. Weeg de klierstatus mee","cus24"]]},
 
 {id:"rt",t:"ycT en ycMRF",seq:["Ax T2","Cor T2 (laag)"],figs:["lam4","lam3","es2resp"],
  one:"Alleen bij resttumor: schat de maximale uitbreiding, inclusief fibrose.",
@@ -262,7 +277,8 @@ const RESTAGE=[
   ["ycMRF+","≤ 1 mm van resttumor, fibrose met mogelijke resttumor, ycEMVI, TD of irregulaire klier; noteer de klokpositie","esgar2"],
   ["ycMRF–","Vetlaag teruggekomen tussen tumor en MRF","esgar2"],
   ["Twijfel","Persisterende stranding tot aan de MRF","esgar2"],
-  ["DWI","Voor wel of geen resttumor, niet voor de ycT-categorie. Kan ycMRF+ bevestigen","esgar2"]]},
+  ["DWI","Voor wel of geen resttumor, niet voor de ycT-categorie. Kan ycMRF+ bevestigen","esgar2"]],
+ warn:["Fibrose geeft vaak overstadiëring, vooral bij ypT0–2"],warnSrc:["crcre"]},
 
 {id:"remvi",t:"ycEMVI",seq:["Ax T2","DWI"],figs:["kim4","kim5","bog11"],
  one:"Zelfde EMVI-gradering als bij de uitgangs-MRI.",
