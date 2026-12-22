@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 540" font-family="Atkinson Hyperlegible,Arial,sans-serif">
+<rect width="980" height="540" fill="#0e1418"/>
+<text x="178" y="50.0" text-anchor="end" font-size="16" fill="#e7edf2" font-weight="700">Lumen</text>
+<rect x="190" y="70" width="770" height="16" fill="#c9a6a6" opacity="0.9"/>
+<text x="178" y="83.0" text-anchor="end" font-size="16" fill="#e7edf2" font-weight="700">Mucosa</text>
+<rect x="190" y="86" width="770" height="42" fill="#e9e1c8" opacity="0.9"/>
+<text x="178" y="112.0" text-anchor="end" font-size="16" fill="#e7edf2" font-weight="700">Submucosa</text>
+<rect x="190" y="128" width="770" height="60" fill="#6d4b4b" opacity="0.9"/>
+<text x="178" y="163.0" text-anchor="end" font-size="16" fill="#e7edf2" font-weight="700">Muscularis propria</text>
+<rect x="190" y="188" width="770" height="212" fill="#d8c27a" opacity="0.35"/>
+<text x="178" y="299.0" text-anchor="end" font-size="16" fill="#e7edf2" font-weight="700">Mesorectaal vet</text>
+<rect x="190" y="408" width="770" height="70" fill="#5a6f86" opacity=".55"/>
+<text x="178" y="448" text-anchor="end" font-size="16" fill="#e7edf2" font-weight="700">Orgaan / bekkenwand</text>
+<line x1="190" y1="196" x2="960" y2="196" stroke="#2a3a44" stroke-width="1.5" stroke-dasharray="5 5"/>
+<text x="178" y="201" text-anchor="end" font-size="13" fill="#93a3b0">1 mm buiten MP</text>
+<line x1="190" y1="236" x2="960" y2="236" stroke="#2a3a44" stroke-width="1.5" stroke-dasharray="5 5"/>
+<text x="178" y="241" text-anchor="end" font-size="13" fill="#93a3b0">5 mm buiten MP</text>
+<line x1="190" y1="330" x2="960" y2="330" stroke="#2a3a44" stroke-width="1.5" stroke-dasharray="5 5"/>
+<text x="178" y="335" text-anchor="end" font-size="13" fill="#93a3b0">15 mm buiten MP</text>
+<line x1="190" y1="404" x2="767.5" y2="404" stroke="#5ccc9c" stroke-width="4"/>
+<line x1="863.75" y1="404" x2="960" y2="404" stroke="#5ccc9c" stroke-width="4"/>
+<line x1="767.5" y1="404" x2="863.75" y2="404" stroke="#6cc0ec" stroke-width="4"/>
+<text x="178" y="409" text-anchor="end" font-size="15" fill="#5ccc9c" font-weight="700">MRF</text>
+<rect x="767.5" y="408" width="96.25" height="70" fill="#0e1418"/>
+<text x="815.625" y="452" text-anchor="middle" font-size="13" fill="#6cc0ec" font-weight="700">peritoneum</text>
+<text x="815.625" y="470" text-anchor="middle" font-size="12" fill="#93a3b0">(buikholte)</text>
+<path d="M211.175,106 L211.175,64 Q238.125,40 265.07500000000005,64 L265.07500000000005,106 Q238.125,130 211.175,106 Z" fill="#3b4047" stroke="#f2a93b" stroke-width="2"/>
+<text x="238.125" y="512" text-anchor="middle" font-size="19" fill="#f2a93b" font-weight="700">cT1</text>
+<path d="M307.425,166 L307.425,64 Q334.375,40 361.32500000000005,64 L361.32500000000005,166 Q334.375,190 307.425,166 Z" fill="#3b4047" stroke="#f2a93b" stroke-width="2"/>
+<text x="334.375" y="512" text-anchor="middle" font-size="19" fill="#f2a93b" font-weight="700">cT2</text>
+<line x1="286.25" y1="20" x2="286.25" y2="480" stroke="#0e1418" stroke-width="3"/>
+<path d="M403.675,181 L403.675,64 Q430.625,40 457.57500000000005,64 L457.57500000000005,181 Q430.625,205 403.675,181 Z" fill="#3b4047" stroke="#f2a93b" stroke-width="2"/>
+<text x="430.625" y="512" text-anchor="middle" font-size="19" fill="#f2a93b" font-weight="700">cT3a</text>
+<line x1="382.5" y1="20" x2="382.5" y2="480" stroke="#0e1418" stroke-width="3"/>
+<path d="M499.925,218 L499.925,64 Q526.875,40 553.825,64 L553.825,218 Q526.875,242 499.925,218 Z" fill="#3b4047" stroke="#f2a93b" stroke-width="2"/>
+<text x="526.875" y="512" text-anchor="middle" font-size="19" fill="#f2a93b" font-weight="700">cT3b</text>
+<line x1="478.75" y1="20" x2="478.75" y2="480" stroke="#0e1418" stroke-width="3"/>
+<path d="M596.175,306 L596.175,64 Q623.125,40 650.0749999999999,64 L650.0749999999999,306 Q623.125,330 596.175,306 Z" fill="#3b4047" stroke="#f2a93b" stroke-width="2"/>
+<text x="623.125" y="512" text-anchor="middle" font-size="19" fill="#f2a93b" font-weight="700">cT3c</text>
+<line x1="575.0" y1="20" x2="575.0" y2="480" stroke="#0e1418" stroke-width="3"/>
+<path d="M692.425,374 L692.425,64 Q719.375,40 746.3249999999999,64 L746.3249999999999,374 Q719.375,398 692.425,374 Z" fill="#3b4047" stroke="#f2a93b" stroke-width="2"/>
+<text x="719.375" y="512" text-anchor="middle" font-size="19" fill="#f2a93b" font-weight="700">cT3d</text>
+<line x1="671.25" y1="20" x2="671.25" y2="480" stroke="#0e1418" stroke-width="3"/>
+<path d="M788.675,410 L788.675,64 Q815.625,40 842.5749999999999,64 L842.5749999999999,410 Q815.625,434 788.675,410 Z" fill="#3b4047" stroke="#f2a93b" stroke-width="2"/>
+<text x="815.625" y="512" text-anchor="middle" font-size="19" fill="#f2a93b" font-weight="700">cT4a</text>
+<line x1="767.5" y1="20" x2="767.5" y2="480" stroke="#0e1418" stroke-width="3"/>
+<path d="M884.925,448 L884.925,64 Q911.875,40 938.8249999999999,64 L938.8249999999999,448 Q911.875,472 884.925,448 Z" fill="#3b4047" stroke="#f2a93b" stroke-width="2"/>
+<text x="911.875" y="512" text-anchor="middle" font-size="19" fill="#f2a93b" font-weight="700">cT4b</text>
+<line x1="863.75" y1="20" x2="863.75" y2="480" stroke="#0e1418" stroke-width="3"/>
+<text x="958" y="38" text-anchor="end" font-size="13" fill="#93a3b0">niet op schaal</text>
+</svg>

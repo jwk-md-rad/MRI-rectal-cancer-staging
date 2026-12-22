@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" font-family="system-ui,-apple-system,Segoe UI,sans-serif">
+  <rect width="640" height="360" fill="#ffffff"/>
+  <!-- Title -->
+  <text x="20" y="26" font-size="14" font-weight="650" fill="#1c1e21">Niveau 1/4 · Hoog bekken (proximale vaten / onder bifurcatie)</text>
+  <text x="20" y="44" font-size="11.5" fill="#6b7280">Scheidslijn obturator (groen) vs. intern iliacaal (blauw) = laterale rand hoofdstam IIA/IIV</text>
+
+  <!-- Pelvis outline (subtle) -->
+  <ellipse cx="320" cy="195" rx="255" ry="128" fill="#f7f7f5" stroke="#d8d8d2" stroke-width="1.5"/>
+  <!-- Sacrum posterior -->
+  <path d="M 248 296 Q 320 278 392 296 Q 382 318 320 322 Q 258 318 248 296 Z" fill="#e6e6e1" stroke="#b9b9b2" stroke-width="1.2"/>
+  <text x="320" y="310" text-anchor="middle" font-size="10.5" fill="#6b7280">Sacrum</text>
+  <!-- Iliac wings / psoas-iliacus lateral -->
+  <path d="M 88 150 Q 130 105 170 155 Q 152 225 110 250 Q 75 215 88 150 Z" fill="#ecece8" stroke="#c8c8c0"/>
+  <path d="M 552 150 Q 510 105 470 155 Q 488 225 530 250 Q 565 215 552 150 Z" fill="#ecece8" stroke="#c8c8c0"/>
+  <!-- Mesorectum / bowel center -->
+  <ellipse cx="320" cy="215" rx="76" ry="54" fill="#f0f0ec" stroke="#b8b8b0" stroke-dasharray="4 3" stroke-width="1.2"/>
+  <circle cx="320" cy="222" r="24" fill="#e2e2dc" stroke="#9a9a92"/>
+  <text x="320" y="226" text-anchor="middle" font-size="10.5" fill="#4b5563">Rectum</text>
+  <text x="320" y="176" text-anchor="middle" font-size="9.5" fill="#848d9b">Mesorectum (MRF)</text>
+
+  <!-- RIGHT SIDE (viewer left) compartments -->
+  <!-- Red: External iliac -->
+  <path d="M 164 134 Q 186 126 196 146 Q 198 170 176 176 Q 156 172 156 150 Z" fill="rgba(208,78,72,.20)" stroke="#c94a44" stroke-width="1.6"/>
+  <!-- Green: Obturator (lateral to IIA/IIV, posterior to EIV) -->
+  <path d="M 158 176 L 182 176 L 184 218 L 154 226 Q 144 202 158 176 Z" fill="rgba(56,152,102,.22)" stroke="#318a5b" stroke-width="1.6"/>
+  <!-- Blue: Internal iliac (along & medial to IIA/IIV) -->
+  <path d="M 184 176 L 222 184 Q 232 216 218 242 L 184 228 Z" fill="rgba(52,118,214,.20)" stroke="#2e6ec8" stroke-width="1.6"/>
+
+  <!-- LEFT SIDE (viewer right) compartments -->
+  <path d="M 476 134 Q 454 126 444 146 Q 442 170 464 176 Q 484 172 484 150 Z" fill="rgba(208,78,72,.20)" stroke="#c94a44" stroke-width="1.6"/>
+  <path d="M 482 176 L 458 176 L 456 218 L 486 226 Q 496 202 482 176 Z" fill="rgba(56,152,102,.22)" stroke="#318a5b" stroke-width="1.6"/>
+  <path d="M 456 176 L 418 184 Q 408 216 422 242 L 456 228 Z" fill="rgba(52,118,214,.20)" stroke="#2e6ec8" stroke-width="1.6"/>
+
+  <!-- Dividing dashed line (lateral border of IIA/IIV) -->
+  <line x1="183" y1="168" x2="183" y2="246" stroke="#1c1e21" stroke-width="1.3" stroke-dasharray="3 2"/>
+  <line x1="457" y1="168" x2="457" y2="246" stroke="#1c1e21" stroke-width="1.3" stroke-dasharray="3 2"/>
+
+  <!-- Vessels (R & L) -->
+  <circle cx="174" cy="144" r="6" fill="#d9534f"/><circle cx="180" cy="160" r="7" fill="#4a89dc"/>
+  <circle cx="194" cy="196" r="5.5" fill="#d9534f"/><circle cx="196" cy="212" r="6.5" fill="#4a89dc"/>
+  <circle cx="212" cy="176" r="3.5" fill="#d4a348"/>
+
+  <circle cx="466" cy="144" r="6" fill="#d9534f"/><circle cx="460" cy="160" r="7" fill="#4a89dc"/>
+  <circle cx="446" cy="196" r="5.5" fill="#d9534f"/><circle cx="444" cy="212" r="6.5" fill="#4a89dc"/>
+  <circle cx="428" cy="176" r="3.5" fill="#d4a348"/>
+
+  <!-- Labels -->
+  <text x="148" y="138" text-anchor="end" font-size="10.5" font-weight="600" fill="#b43c35">EIA / EIV</text>
+  <text x="144" y="206" text-anchor="end" font-size="10.5" font-weight="600" fill="#2e7d52">Obturator</text>
+  <text x="206" y="256" text-anchor="middle" font-size="10.5" font-weight="600" fill="#2563eb">IIA / IIV (Intern)</text>
+  <text x="220" y="168" font-size="9.5" fill="#9a7018">Ureter</text>
+
+  <text x="492" y="138" font-size="10.5" font-weight="600" fill="#b43c35">EIA / EIV</text>
+  <text x="496" y="206" font-size="10.5" font-weight="600" fill="#2e7d52">Obturator</text>
+  <text x="434" y="256" text-anchor="middle" font-size="10.5" font-weight="600" fill="#2563eb">Intern iliacaal</text>
+
+  <text x="34" y="198" font-size="11" font-weight="600" fill="#9ca3af">R</text>
+  <text x="606" y="198" text-anchor="end" font-size="11" font-weight="600" fill="#9ca3af">L</text>
+
+  <!-- Legend bar -->
+  <rect x="20" y="332" width="12" height="12" rx="2" fill="rgba(208,78,72,.28)" stroke="#c94a44"/>
+  <text x="38" y="342" font-size="11" fill="#4b5563">Extern iliacaal</text>
+  <rect x="135" y="332" width="12" height="12" rx="2" fill="rgba(56,152,102,.28)" stroke="#318a5b"/>
+  <text x="153" y="342" font-size="11" fill="#4b5563">Obturator (lateraal van IIA/IIV)</text>
+  <rect x="345" y="332" width="12" height="12" rx="2" fill="rgba(52,118,214,.26)" stroke="#2e6ec8"/>
+  <text x="363" y="342" font-size="11" fill="#4b5563">Intern iliacaal (mediaal/langs IIA/IIV)</text>
+</svg>
