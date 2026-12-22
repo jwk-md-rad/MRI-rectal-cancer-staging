@@ -26,7 +26,8 @@ function sheet(st,i){
  const O=st.outcome?`<div class="outc"><h3>→ ${esc(st.outcome.h)}${badges([st.outcome.src])}</h3>${tiles(st.outcome.tiles)}</div>`:"";
  const L=st.look?`<div>${h3("Wat beoordeel je")}${list(st.look)}</div>`:"";
  const P=st.rep?`<div>${h3(st.repH)}${list(st.rep)}</div>`:"";
- const C=st.rules?`<div>${h3(st.rulesH||"Criteria")}<table class="crit"><tbody>${st.rules.map(([k,v,...src])=>`<tr><th scope="row">${esc(k)}</th><td>${esc(v)}${badges(src)}</td></tr>`).join("")}</tbody></table></div>`:"";
+ const table=(t,a)=>a?`<div>${h3(t)}<table class="crit"><tbody>${a.map(([k,v,...src])=>`<tr><th scope="row">${esc(k)}</th><td>${esc(v)}${badges(src)}</td></tr>`).join("")}</tbody></table></div>`:"";
+ const C=table(st.rulesH||"Criteria",st.rules)+table(st.extraH,st.extra);
  const W=st.warn?`<div class="warn"><b>Let op</b><ul>${st.warn.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>${badges(st.warnSrc||[])}</div>`:"";
  const Dq=st.diffLast?"":D,Dl=st.diffLast?D:"";
  const body=st.rep?[P,T,N]:st.lookFirst?[L,st.id==="m"?C+T:T,O,Dq,st.id==="m"?"":C,Dl,W]:[T,L,C,D,W];
