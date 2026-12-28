@@ -13,6 +13,7 @@ Leesprotocol voor MRI bij rectumcarcinoom (primaire staging en restaging na (che
 - `src/data.js`: alle inhoud (stappen, criteria, onderschriften, bronnen).
 - `src/img/`: beelden, bestandsnaam = id in `FIGS`.
 - `src/app.js`, `src/style.css`, `src/template.html`: werking en vormgeving.
+- `DESIGN.md`: de vormgeving en de redenen erachter. Lees dit voor je iets aan het uiterlijk verandert; controleer met `npx -y -p @google/design.md@0.5.0 designmd lint DESIGN.md`.
 - `python3 build.py` maakt `index.html` opnieuw en controleert of elk beeld een onderschrift heeft en gebruikt wordt.
 
-Lettertypen Sora en Atkinson Hyperlegible zijn ingesloten (SIL Open Font License, zie `src/fonts/`).
+Het lettertype Atkinson Hyperlegible is ingesloten (SIL Open Font License, zie `src/fonts/`).

@@ -193,7 +193,7 @@ const PRIMARY=[
   ["Zoek alle klieren en TD","Heel mesorectum en langs a. rectalis superior"],
   ["Meet per klier de korte as","Op T2"],
   ["Scoor per klier de 3 criteria","Rond · irregulair · heterogeen"],
-  ["Is de klier verdacht?","Combineer korte as en criteria: zie de tegels hieronder"],
+  ["Is de klier verdacht?","Combineer korte as en criteria: zie de tabel hieronder"],
   ["Weeg mee op patiëntniveau","cT · EMVI · aantal verdachte klieren"],
   ["Noteer de hoogste verdachte klier"]],
  tilesH:"Stap 4 · Per klier verdacht?",

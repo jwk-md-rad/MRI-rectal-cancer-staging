@@ -30,7 +30,6 @@ parts = {
     "FONTS": "\n".join([
         font("Atkinson Hyperlegible", "atkinson-hyperlegible-latin-400-normal.woff2", 400),
         font("Atkinson Hyperlegible", "atkinson-hyperlegible-latin-700-normal.woff2", 700),
-        font("Sora Variable", "sora-latin-wght-normal.woff2", "100 800"),
     ]),
     "CSS": (SRC / "style.css").read_text(encoding="utf-8"),
     "DATA": data,
