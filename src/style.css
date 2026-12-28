@@ -176,6 +176,7 @@ p>.src,.cap .src:first-of-type{margin-left:8px}
  .box{grid-template-rows:60vh auto auto}
  .track+.track{border-left:0;border-top:1px solid var(--line)}
  .track{grid-template-rows:auto}.track .pic{height:200px}
+ .strip button{flex:none;max-width:190px}
  .keys{display:none}
  .foot{position:sticky;bottom:0}
 }
