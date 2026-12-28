@@ -21,6 +21,7 @@ const SRC={
  sar:{label:"SAR '23",full:"Lee S, Kassam Z, Baheti AD, et al. — Rectal cancer lexicon 2023: revised and updated consensus statement from the Society of Abdominal Radiology Colorectal and Anal Cancer Disease-Focused Panel. Abdom Radiol 2023;48:2792–2806",url:"https://pmc.ncbi.nlm.nih.gov/articles/PMC10444656/"},
  cus23:{label:"Custers '23",full:"Custers PA, Geubels BM, Beets GL, et al. — Defining near-complete response following (chemo)radiotherapy for rectal cancer: systematic review. Br J Surg 2023;110:43–49",url:"https://cris.maastrichtuniversity.nl/ws/files/114572537/Beets_2022_Defining_near_complete_response_following.pdf"},
  cus24:{label:"Custers '24",full:"Custers PA, Beets GL, Bach SP, et al. — An international expert-based consensus on the definition of a clinical near-complete response after neoadjuvant (chemo)radiotherapy for rectal cancer. Dis Colon Rectum 2024;67:782–795",url:"https://pubmed.ncbi.nlm.nih.gov/38701503/"},
+ viktil:{label:"Viktil '25",full:"Viktil E, Hanekamp BA, Nesbakken A, et al. — MRI of early rectal cancer; bisacodyl micro-enema increases submucosal width, reader confidence, and tumor conspicuity. Abdom Radiol 2025;50(6):2401–2410 (CC BY 4.0)",url:"https://doi.org/10.1007/s00261-024-04701-1"},
  lam22:{label:"Lambregts '22",full:"Lambregts DMJ, Bogveradze N, Blomqvist LK, et al. — Current controversies in TNM for the radiological staging of rectal cancer and how to deal with them: results of a global online survey and multidisciplinary expert consensus. Eur Radiol 2022;32(7):4991–5003 (CC BY 4.0)",url:"https://doi.org/10.1007/s00330-022-08591-z"},
  ogura:{label:"Ogura '19",full:"Ogura A, Konishi T, Beets GL, et al. (Lateral Node Study Consortium) — Lateral nodal features on restaging MRI associated with lateral local recurrence in low rectal cancer. JAMA Surg 2019;154(9):e192172",url:"https://pmc.ncbi.nlm.nih.gov/articles/PMC6613303/"},
  smith:{label:"Smith '08",full:"Smith NJ, Barbachano Y, Norman AR, et al. — Prognostic significance of MRI-detected EMVI in rectal cancer. Br J Surg 2008;95:229–236",url:"https://doi.org/10.1002/bjs.5917"},
@@ -134,15 +135,11 @@ const PRIMARY=[
   ["Hoge tumor: ingroei in de peritoneale omslagplooi?","Alleen contact is géén cT4a","ajr"],
   ["Lage tumor: welke sfincterlagen zijn betrokken?","Interne sfincter en intersfincterisch vlak tellen niet mee voor cT. Externe sfincter, m. puborectalis of m. levator ani = cT4b. Beschrijf de lagen en de craniocaudale lengte; conclusie 'anal+'","esgar1","lam22"]],
  tilesH:"Kies de cT-categorie",
- tiles:[
-  ["cT1","submucosa; muscularis propria intact",0,"ra"],
-  ["cT2","in muscularis propria; buitenrand intact",0,"ra"],
-  ["cT3a","< 1 mm extramuraal",0,"crc"],
-  ["cT3b","1–5 mm extramuraal",0,"crc"],
-  ["cT3c","> 5–15 mm extramuraal",0,"crc"],
-  ["cT3d","> 15 mm extramuraal",0,"crc"],
-  ["cT4a","visceraal peritoneum (alleen contact is géén cT4a)",0,"ajr"],
-  ["cT4b","ander orgaan of darmlis, bekkenbodem, bekkenzijwand, externe sfincter, bot, vaten, zenuwen",0,"esgar1"]],
+ tgroups:[
+  {h:"cT1",d:"submucosa; muscularis propria intact",src:["ra"],tiles:[["sm1","bovenste derde submucosa",0],["sm2","middelste derde",0],["sm3","diepste derde",0]],n:["Kikuchi-indeling in derden van de submucosa. Endorectale echo heeft hiervoor de voorkeur","viktil","esgar1"]},
+  {h:"cT2",d:"in muscularis propria; buitenrand intact",src:["ra"]},
+  {h:"cT3",d:"door de muscularis propria in het mesorectale vet",src:["crc"],tiles:[["cT3a","< 1 mm",0],["cT3b","1–5 mm",0],["cT3c","> 5–15 mm",0],["cT3d","> 15 mm",0]]},
+  {h:"cT4",d:"ingroei in peritoneum of naburige structuur",tiles:[["cT4a","visceraal peritoneum (alleen contact is géén cT4a)",0,"ajr"],["cT4b","ander orgaan of darmlis, bekkenbodem, bekkenzijwand, externe sfincter, bot, vaten, zenuwen",0,"esgar1"]]}],
  warn:[
   ["Spiculae in het vet zijn vaak desmoplasie: voorkom overstadiëring"],
   ["Vermeld bij cT4a en cT4b de MRF-status óók apart: cT4a is niet automatisch MRF+","crc"]],

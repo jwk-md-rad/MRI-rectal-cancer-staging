@@ -167,3 +167,14 @@ h3{font:600 13px/1.2 var(--disp);color:var(--dim);letter-spacing:.02em;margin:26
 .pick h3 span{color:var(--amber)}
 .info{margin-top:22px}.info .crit{font-size:14px}.info .crit th{color:var(--mute);font-weight:600}
 .warn li .src{margin-left:6px}
+
+/* cT gegroepeerd per hoofdcategorie */
+.tg{display:flex;flex-direction:column;gap:8px}
+.tgr{display:grid;grid-template-columns:150px minmax(0,1fr);gap:10px;align-items:stretch;border:1px solid var(--line);border-radius:12px;padding:10px;background:rgba(255,255,255,.015)}
+.tgh{padding:2px 4px}
+.tgh b{display:block;font:700 22px/1.1 var(--disp);color:var(--ink)}
+.tgh span{display:block;color:var(--mute);font-size:13.5px;line-height:1.3;margin-top:4px}
+.tgh .tsrc .src{margin-left:0}
+.tgr .tiles{grid-template-columns:repeat(auto-fit,minmax(110px,1fr))}
+.tgr .tiles b{font-size:16px}
+.tgr .q{margin:8px 0 0;font-size:13px}
