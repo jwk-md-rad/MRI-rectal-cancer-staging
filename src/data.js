@@ -47,7 +47,7 @@ const FIGS={
  san21:["Mucineuze tumor","Hoog T2-signaal, bijna gelijk aan vet (a–c). Bij twijfel helpen b0 (d) en T1: op T2 lijkt ingroei in de levator (e), op T1 is een vetlaag zichtbaar (f).","san"],
  san15a:["Polypoïde tumor","Polypoïde tumor (blauwe pijl).","san"],
  san15:["Polypoïde tumor met klieren","a: polypoïde tumor (blauwe pijl) en ronde, licht irregulaire klier in het mesorectum (rode pijl). b: grote, irregulaire en heterogene klier in de obturatorloge.","san"],
- tschema:["Schema · cT-categorieën en wandlagen","Van binnen naar buiten: mucosa · submucosa · muscularis propria · mesorectaal vet (diepte buiten de muscularis propria) · MRF. cT4a = doorgroei door het peritoneum (boven de peritoneale omslagplooi); cT4b = ingroei in orgaan of bekkenwand. Eigen schema, niet op schaal.","crc","esgar1"],
+ tschema:["Schema · hoe diep groeit de tumor?","Wandlagen in T2-grijswaarden: submucosa en vet hoog signaal, muscularis propria laag, tumor intermediair. Stippellijnen in het vet: 1, 5 en 15 mm buiten de muscularis propria; bij cT1 de submucosa in derden (sm1–3). cT4a = door het peritoneum (boven de peritoneale omslagplooi); cT4b = ingroei in orgaan of bekkenwand. Eigen schema, niet op schaal.","crc","esgar1"],
  bog2:["Rectumwand op T2 · cT1–2","a: normale tweelaagse wand; b: oedemateuze drielaagse wand; c: histologie; d: polypoïde cT1–2 (submucosa niet apart zichtbaar).","bog"],
  bog1:["cT3ab MRF– versus cT3cd MRF+","a: doorgroei < 5 mm, marge > 1 mm. b: brede betrokkenheid MRF (pijlpunten).","bog"],
  bog5:["Anaalkanaal en lage tumor (coronaal)","a: lagen, stippellijn = intersfincterisch vlak. b: cT3a met invasie interne sfincter. c: cT4b in externe sfincter, levator en puborectalis.","bog"],
