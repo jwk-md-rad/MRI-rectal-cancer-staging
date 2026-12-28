@@ -151,3 +151,19 @@ h3{font:600 13px/1.2 var(--disp);color:var(--dim);letter-spacing:.02em;margin:26
 .pos{margin-right:0}
 .film .txt{font:600 13px/1.2 var(--disp);color:var(--ink);display:grid;place-items:center;height:100%}
 .box.docs .film{border-top-color:var(--line)}#main:focus{outline:none}
+
+/* Zo beoordeel je: genummerde handelingen met de keuze direct eronder */
+.do{list-style:none;margin:0;padding:0;counter-reset:d}
+.do li{counter-increment:d;display:grid;grid-template-columns:34px minmax(0,1fr);gap:12px;position:relative;padding:0 0 14px}
+.do li:not(:last-child)::after{content:"";position:absolute;left:16px;top:30px;bottom:2px;width:2px;background:var(--line)}
+.do .dn{width:30px;height:30px;border-radius:50%;border:2px solid var(--amber);display:grid;place-items:center;font:700 14px/1 var(--disp);color:var(--amber);background:var(--bg,#0b1014);position:relative;z-index:1}
+.do .dn::before{content:counter(d)}
+.do b{display:block;font:600 16.5px/1.3 var(--disp);color:var(--ink);padding-top:4px}
+.do .dt{display:block;color:var(--mute);font-size:14.5px;line-height:1.4;margin-top:3px}
+.chips{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px}
+.chips i{font-style:normal;font-size:13.5px;line-height:1;padding:6px 9px;border-radius:7px;background:var(--s2);border:1px solid var(--line);color:#d5dee5}
+.do .dsrc{display:block;margin-top:5px}.do .dsrc .src{margin-left:0}.do .dsrc .src+.src{margin-left:4px}
+.pick{margin-top:8px;border-top:1px solid var(--line);padding-top:2px}
+.pick h3 span{color:var(--amber)}
+.info{margin-top:22px}.info .crit{font-size:14px}.info .crit th{color:var(--mute);font-weight:600}
+.warn li .src{margin-left:6px}

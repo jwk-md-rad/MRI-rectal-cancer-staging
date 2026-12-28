@@ -44,6 +44,7 @@ const FIGS={
  es1loc:["ESGAR 2026 · lokalisatie, hoogte en lage tumor","Sigmoid take-off als grens; hoogte vanaf ARJ langs het midden van het lumen.","esgar1"],
  bog7:["Anterieure peritoneale omslagplooi","V-vormige plooi (pijl): a: man, boven de vesiculae seminales; b: vrouw, ter hoogte van het cavum Douglasi.","bog"],
  san21:["Mucineuze tumor","Hoog T2-signaal, bijna gelijk aan vet (a–c). Bij twijfel helpen b0 (d) en T1: op T2 lijkt ingroei in de levator (e), op T1 is een vetlaag zichtbaar (f).","san"],
+ san15a:["Polypoïde tumor","Polypoïde tumor (blauwe pijl).","san"],
  san15:["Polypoïde tumor met klieren","a: polypoïde tumor (blauwe pijl) en ronde, licht irregulaire klier in het mesorectum (rode pijl). b: grote, irregulaire en heterogene klier in de obturatorloge.","san"],
  tschema:["Schema · cT-categorieën en wandlagen","Van binnen naar buiten: mucosa · submucosa · muscularis propria · mesorectaal vet (diepte buiten de muscularis propria) · MRF. cT4a = doorgroei door het peritoneum (boven de peritoneale omslagplooi); cT4b = ingroei in orgaan of bekkenwand. Eigen schema, niet op schaal.","crc","esgar1"],
  bog2:["Rectumwand op T2 · cT1–2","a: normale tweelaagse wand; b: oedemateuze drielaagse wand; c: histologie; d: polypoïde cT1–2 (submucosa niet apart zichtbaar).","bog"],
@@ -92,32 +93,47 @@ const FIGS={
 const PRIMARY=[
 {id:"tech",t:"Techniek",seq:["Sag T2","Ax T2 ⟂ tumor","Cor T2 (laag)","DWI","Groot FOV"],figs:["san4","lam1"],
  one:"Is het onderzoek diagnostisch? Zonder goede schuin-axiale T2 zijn T, MRF en EMVI niet betrouwbaar.",
- look:["Ax T2 loodrecht op de tumoras, coronaal parallel aan de tumoras","Lage tumor: cor T2 ∥ anaalkanaal","Groot FOV: aortabifurcatie tot onder anaalkanaal, incl. liesregio","Artefacten of onjuiste angulatie vermelden"],
- rules:[
-  ["T2","2D in 3 richtingen, coupe ≤ 3 mm, in-plane < 1 × 1 mm","esgar1"],
-  ["DWI","b ≥ 800, zelfde vlak als ax T2; alleen samen met T2 beoordelen. Niet gebruiken voor cT, MRF, EMVI of het karakteriseren van klieren","esgar1"],
+ do:[
+  ["Controleer de angulatie","Ax T2 loodrecht op de tumoras · cor T2 parallel aan de tumoras · lage tumor: cor T2 ∥ anaalkanaal"],
+  ["Controleer T2","2D in 3 richtingen, coupe ≤ 3 mm, in-plane < 1 × 1 mm","esgar1"],
+  ["Controleer DWI","b ≥ 800, in hetzelfde vlak als ax T2","esgar1"],
+  ["Controleer het groot FOV","Aortabifurcatie tot onder het anaalkanaal, inclusief liesregio"],
+  ["Vermeld beperkingen","Artefacten · onjuiste angulatie"]],
+ warn:[
+  ["DWI alleen samen met T2 beoordelen. Niet gebruiken voor cT, MRF, EMVI of het karakteriseren van klieren","esgar1"]],
+ info:[
   ["Voorbereiding","Geen rectale vulling; micro-klysma optioneel; spasmolytica vooral bij mid-hoog rectum","esgar1"],
   ["Contrast","Niet nodig","esgar1"]]},
 
 {id:"loc",t:"Lokalisatie",seq:["Sag T2","Ax T2"],figs:["crc1","bogsto","es1loc","bog7"],
+ do:[
+  ["Zoek de sigmoid take-off","Op sag én ax"],
+  ["Zoek de anorectale overgang (ARJ)"],
+  ["Meet onderrand tumor → ARJ in cm","Rechte lijn(en) door het midden van het lumen"],
+  ["Bepaal de relatie met de peritoneale omslagplooi","Onder · over · boven"]],
+ tilesH:"Benoem rectum of sigmoïd, proximaal of distaal",
  tiles:[
   ["Rectum","onderrand op of onder sigmoid take-off, ook als de tumor erboven doorloopt",0,"crc"],
   ["Sigmoïd","onderrand boven sigmoid take-off",0,"esgar1"],
   ["Proximaal rectum","onderrand > 5 cm van ARJ",0,"crc"],
   ["Distaal rectum","onderrand ≤ 5 cm van ARJ",0,"crc"]],
- look:["Sigmoid take-off (sag én ax)","Anorectale overgang (ARJ)","Onderrand tumor → ARJ (cm), rechte lijn(en) door het midden van het lumen","Tumor onder, over of boven de peritoneale omslagplooi"],
- warn:["Vermijd de term 'rectosigmoïd': er zijn maar twee uitkomsten, rectum of sigmoïd"],warnSrc:["crc","esgar1"]},
+ warn:[
+  ["Vermijd de term 'rectosigmoïd': er zijn maar twee uitkomsten, rectum of sigmoïd","crc","esgar1"]]},
 
-{id:"tum",t:"Tumorbeschrijving",seq:["Sag T2","Ax T2"],figs:["san21","san15"],
- one:"Lengte · klokposities · vorm · samenstelling",
- look:["Lengte (sag)","Circumferentie in klokposities"],
- rules:[
-  ["Vorm","Polypoïd · semi-annulair (van … tot … uur) · annulair","esgar1"],
-  ["Samenstelling","Solide · mucineus (hoog T2-signaal) · gemengd","esgar1"]]},
+{id:"tum",t:"Tumorbeschrijving",seq:["Sag T2","Ax T2"],figs:["san21","san15a"],
+ do:[
+  ["Meet de lengte","Op sag T2"],
+  ["Noteer de circumferentie","In klokposities: van … tot … uur"],
+  ["Kies de vorm","Polypoïd · semi-annulair · annulair","esgar1"],
+  ["Kies de samenstelling","Solide · mucineus (hoog T2-signaal) · gemengd","esgar1"]]},
 
-{id:"t",t:"cT-categorie",seq:["Ax T2 ⟂ tumor","Cor T2 (laag)"],figs:["tschema","bog2","bog1","es1loc","bog5","bog9","crc2"],lookFirst:1,
- look:["Muscularis propria intact?","Extramurale invasiediepte in mm","Spiculae in het vet zijn vaak desmoplasie: voorkom overstadiëring","Hoge tumor: ingroei in de peritoneale omslagplooi, of alleen contact?","Lage tumor: relatie met sfincters en m. levator ani"],
- tilesH:"Categorieën",
+{id:"t",t:"cT-categorie",seq:["Ax T2 ⟂ tumor","Cor T2 (laag)"],figs:["tschema","bog2","bog1","es1loc","bog5","bog9","crc2"],
+ do:[
+  ["Is de muscularis propria intact?","Intact: cT1 of cT2 · doorbroken: cT3 of hoger"],
+  ["Meet de extramurale invasiediepte","In mm; bepaalt cT3a–d"],
+  ["Hoge tumor: ingroei in de peritoneale omslagplooi?","Alleen contact is géén cT4a","ajr"],
+  ["Lage tumor: welke sfincterlagen zijn betrokken?","Interne sfincter en intersfincterisch vlak tellen niet mee voor cT. Externe sfincter, m. puborectalis of m. levator ani = cT4b. Beschrijf de lagen en de craniocaudale lengte; conclusie 'anal+'","esgar1","lam22"]],
+ tilesH:"Kies de cT-categorie",
  tiles:[
   ["cT1","submucosa; muscularis propria intact",0,"ra"],
   ["cT2","in muscularis propria; buitenrand intact",0,"ra"],
@@ -127,44 +143,62 @@ const PRIMARY=[
   ["cT3d","> 15 mm extramuraal",0,"crc"],
   ["cT4a","visceraal peritoneum (alleen contact is géén cT4a)",0,"ajr"],
   ["cT4b","ander orgaan of darmlis, bekkenbodem, bekkenzijwand, externe sfincter, bot, vaten, zenuwen",0,"esgar1"]],
- rulesH:"Aanvullend",
- rules:[
-  ["Afwijking van ESGAR","ESGAR 2026 rapporteert cT1-2, cT3ab (≤ 5 mm) en cT3cd (> 5 mm) samen. Hier bewust apart; cT1 en cT2 zijn op MRI beperkt te onderscheiden","esgar1","crc"],
-  ["Lage tumor","cT op rectumniveau. Interne sfincter en intersfincterisch vlak tellen niet mee; externe sfincter, m. puborectalis of m. levator ani = cT4b. Beschrijf de betrokken lagen en de craniocaudale lengte; conclusie 'anal+'","esgar1","lam22"]],
- warn:["Vermeld bij cT4a en cT4b de MRF-status óók apart: cT4a is niet automatisch MRF+"],warnSrc:["crc"]},
+ warn:[
+  ["Spiculae in het vet zijn vaak desmoplasie: voorkom overstadiëring"],
+  ["Vermeld bij cT4a en cT4b de MRF-status óók apart: cT4a is niet automatisch MRF+","crc"]],
+ note:["Bewuste afwijking van ESGAR 2026, dat cT1-2, cT3ab (≤ 5 mm) en cT3cd (> 5 mm) samen rapporteert. Hier apart; cT1 en cT2 zijn op MRI beperkt te onderscheiden.","esgar1","crc"]},
 
 {id:"mrf",t:"MRF (CRM)",seq:["Ax T2"],figs:["bog6","san13","bog1"],
+ do:[
+  ["Volg de mesorectale fascie rondom"],
+  ["Meet de kortste afstand tot de MRF","In mm"],
+  ["Benoem de oorzaak","Tumor · EMVI · TD · irregulaire klier"],
+  ["Noteer de klokpositie"]],
+ tilesH:"Kies MRF– of MRF+",
  tiles:[
   ["MRF–","kortste afstand > 1 mm",0,"crc"],
   ["MRF+","≤ 1 mm van tumor, EMVI, TD of irregulaire klier",1,"crc"],
   ["Gladde klier","telt niet mee, ook niet als hij verdacht is",0,"esgar1"]],
  legend:["vrij","betrokken"],
- look:["Volg de mesorectale fascie rondom","Kortste afstand in mm","Oorzaak: tumor, EMVI, TD of irregulaire klier","Klokpositie"],
- warn:["De categorie 'bedreigd' (1–2 mm) wordt niet meer gebruikt","Onder de peritoneale omslagplooi is de MRF circulair. Erboven is anterieure doorgroei cT4a, geen MRF; lateraal of posterieur kan dezelfde tumor wel MRF+ zijn"],warnSrc:["esgar1","ajr"]},
+ warn:[
+  ["De categorie 'bedreigd' (1–2 mm) wordt niet meer gebruikt","esgar1"],
+  ["Onder de peritoneale omslagplooi is de MRF circulair. Erboven is anterieure doorgroei cT4a, geen MRF; lateraal of posterieur kan dezelfde tumor wel MRF+ zijn","esgar1","ajr"]]},
 
 {id:"emvi",t:"EMVI",seq:["Ax T2","Sag T2"],figs:["crc3","zhu","lunder","bog11"],
  one:"Alleen EMVI graad 3–4 = EMVI+ (graad 2 = negatief)",
- look:["Vaten vanuit de tumor volgen","Tumorsignaal in het vat?","Vat verbreed / irregulair?"],
- rules:[
-  ["EMVI+ (graad 3–4)","Intermediair (tumor)signaal in een licht verwijd vat, of duidelijk irregulaire/nodulaire expansie door tumor","esgar1","smith"],
-  ["EMVI– (graad 0–2)","0 geen extramurale groei · 1 minimale stranding, niet bij vaten · 2 stranding bij vat van normaal kaliber, geen tumorsignaal","smith"]],
- warn:["EMVI+ op ≤ 1 mm van de MRF = ook MRF+","EMVI+ maakt de tumor lokaal gevorderd. Lokaal gevorderd = ten minste één van: cT4b · MRF+ · pathologische laterale klier(en) · EMVI+ · tumordepositie(s)"],warnSrc:["crc","crclg"]},
+ do:[
+  ["Volg de vaten vanuit de tumor"],
+  ["Tumorsignaal in het vat?"],
+  ["Is het vat verbreed of irregulair?"]],
+ tilesH:"Kies EMVI– of EMVI+",
+ tiles:[
+  ["EMVI– (graad 0–2)","0 geen extramurale groei · 1 minimale stranding, niet bij vaten · 2 stranding bij vat van normaal kaliber, geen tumorsignaal",0,"smith"],
+  ["EMVI+ (graad 3–4)","intermediair (tumor)signaal in een licht verwijd vat, of duidelijk irregulaire/nodulaire expansie door tumor",1,"esgar1","smith"]],
+ warn:[
+  ["EMVI+ op ≤ 1 mm van de MRF = ook MRF+","crc"],
+  ["EMVI+ maakt de tumor lokaal gevorderd (zie Verslag)","crclg"]]},
 
-{id:"td",t:"Tumordeposities",seq:["Ax T2","Sag T2"],figs:["lund2","san17","lund3"],lookFirst:1,
+{id:"td",t:"Tumordeposities",seq:["Ax T2","Sag T2"],figs:["lund2","san17","lund3"],
  one:"Onregelmatige nodulus langs een vene, los van de tumor · apart beschrijven",
- look:["Onregelmatige nodulus zonder klierarchitectuur","In of langs een vene, in 2 vlakken (comet-tail)","Aantal, grootte en locatie"],
- diff:{h:"Tumordeposities: ESGAR 2026 en TNM 9.1 verschillen",
-  a:["ESGAR 2026 (leidend)","TD tellen mee met de klieren voor cN. De CRC-richtlijn doet dit ook","esgar1","crc"],
-  b:["TNM 9.1","TD = aparte descriptor (TD0/TD1), telt niet mee voor N, wel voor het stadium","tnm"],
-  n:"Alleen TD, geen verdachte klieren? ESGAR: cN+. TNM 9.1: N0 TD1. Volg ESGAR, beschrijf TD apart en benoem het verschil."},
- rules:[
-  ["TD of klier","TD: in continuïteit met een vene, loopt in 2 vlakken spits uit in het vat. Een klier ligt los naast het vat","esgar1"],
-  ["Valkuil","De comet-tail is niet bewijzend: ook een kliermetastase kan er zo uitzien","lund"]],
- warn:["Gebruik N1c niet meer voor 'alleen TD' (TNM 8). In TNM 9.1 betekent N1c: 3 positieve klieren","TD op ≤ 1 mm van de MRF = MRF+"],warnSrc:["tnm","esgar1"]},
+ do:[
+  ["Zoek onregelmatige noduli zonder klierarchitectuur"],
+  ["Ligt de nodulus in of langs een vene?","TD: in continuïteit met een vene, loopt in 2 vlakken spits uit in het vat (comet-tail). Een klier ligt los naast het vat","esgar1"],
+  ["Noteer aantal, grootte en locatie","Apart van de klieren beschrijven"]],
+ diff:{"h":"Tumordeposities: ESGAR 2026 en TNM 9.1 verschillen","a":["ESGAR 2026 (leidend)","TD tellen mee met de klieren voor cN. De CRC-richtlijn doet dit ook","esgar1","crc"],"b":["TNM 9.1","TD = aparte descriptor (TD0/TD1), telt niet mee voor N, wel voor het stadium","tnm"],"n":"Alleen TD, geen verdachte klieren? ESGAR: cN+. TNM 9.1: N0 TD1. Volg ESGAR, beschrijf TD apart en benoem het verschil."},
+ warn:[
+  ["De comet-tail is niet bewijzend: ook een kliermetastase kan er zo uitzien","lund"],
+  ["Gebruik N1c niet meer voor 'alleen TD' (TNM 8). In TNM 9.1 betekent N1c: 3 positieve klieren","tnm"],
+  ["TD op ≤ 1 mm van de MRF = MRF+","esgar1"]]},
 
-{id:"cn",t:"cN-categorie",seq:["Ax T2","DWI (alleen opsporen)"],figs:["es1n","bog12","san15","jip21"],lookFirst:1,
+{id:"cn",t:"cN-categorie",seq:["Ax T2","DWI (alleen opsporen)"],figs:["es1n","bog12","san15","jip21"],
  one:"Volg ESGAR 2026. Redeneer per klier naar één uitkomst op patiëntniveau.",
- look:["1 · Zoek alle klieren en TD: heel mesorectum en langs a. rectalis superior","2 · Per klier: korte as op T2","3 · Per klier: rond · irregulair · heterogeen?","4 · Is de klier verdacht? (tegels hieronder)","5 · Weeg mee op patiëntniveau: cT, EMVI, aantal verdachte klieren","6 · Noteer de hoogste verdachte klier"],
+ do:[
+  ["Zoek alle klieren en TD","Heel mesorectum en langs a. rectalis superior"],
+  ["Meet per klier de korte as","Op T2"],
+  ["Scoor per klier de 3 criteria","Rond · irregulair · heterogeen"],
+  ["Is de klier verdacht?","Combineer korte as en criteria: zie de tegels hieronder"],
+  ["Weeg mee op patiëntniveau","cT · EMVI · aantal verdachte klieren"],
+  ["Noteer de hoogste verdachte klier"]],
  tilesH:"Stap 4 · Per klier verdacht?",
  tiles:[
   ["< 5 mm","verdacht bij 3 van 3 criteria",0,"esgar1"],
@@ -172,47 +206,56 @@ const PRIMARY=[
   ["≥ 9 mm","altijd verdacht",1,"esgar1"],
   ["Mucineus","altijd verdacht",1,"esgar1","crc"]],
  legend:["verdacht afhankelijk van criteria","altijd verdacht"],
- outcome:{h:"Uitkomst cN: redeneer naar één van deze drie",src:"esgar1",tiles:[["Zeker cN0","geen verdachte klieren of TD"],["Mogelijk cN+","twijfel; weeg cT, EMVI en aantal klieren mee",1],["Zeker cN+","duidelijk verdachte klier(en) of TD",1]]},
- diff:{h:"Klier < 5 mm: CRC en ESGAR verschillen",
-  a:["ESGAR 2018 / 2026 (leidend)","Verdacht bij alle 3 criteria (rond, irregulair, heterogeen)","esgar18","esgar1"],
-  b:["CRC-richtlijn","Benigne, tenzij mucineus","crc"],
-  n:"Kleine klier met alle 3 criteria: volg ESGAR (verdacht). Benoem in het verslag dat de CRC-richtlijn hem benigne noemt."},
- rules:[
+ outcome:{"h":"Uitkomst cN: redeneer naar één van deze drie","src":"esgar1","tiles":[["Zeker cN0","geen verdachte klieren of TD"],["Mogelijk cN+","twijfel; weeg cT, EMVI en aantal klieren mee",1],["Zeker cN+","duidelijk verdachte klier(en) of TD",1]]},
+ diff:{"h":"Klier < 5 mm: CRC en ESGAR verschillen","a":["ESGAR 2018 / 2026 (leidend)","Verdacht bij alle 3 criteria (rond, irregulair, heterogeen)","esgar18","esgar1"],"b":["CRC-richtlijn","Benigne, tenzij mucineus","crc"],"n":"Kleine klier met alle 3 criteria: volg ESGAR (verdacht). Benoem in het verslag dat de CRC-richtlijn hem benigne noemt."},
+ warn:[
+  ["Klier aan de oorsprong van de AMI, vóór de aorta = N. Naast de aorta = M1","crccolon"]],
+ info:[
   ["Regionaal (N)","Mesorectaal · presacraal · langs a. rectalis superior en a. mesenterica inferior (AMI) · a. iliaca interna · obturator · liesklieren alleen bij ingroei onder de linea dentata","tnm","esgar1"],
-  ["Valkuil centrale klier","Klier aan de oorsprong van de AMI, vóór de aorta = N. Naast de aorta = M1","crccolon"],
   ["cNx","Alleen bij technisch onbeoordeelbare MRI","ajr"]]},
 
-{id:"lpln",t:"Laterale klieren",seq:["Ax T2","Cor T2"],figs:["jip8","jip9","jip10","jip11","bog12","san15"],lookFirst:1,
+{id:"lpln",t:"Laterale klieren",seq:["Ax T2","Cor T2"],figs:["jip8","jip9","jip10","jip11","bog12","san15"],diffLast:1,
  one:"Obturator / arteria iliaca interna ≥ 7 mm (of mucineus) apart melden",
- look:["Obturator: lateraal van hoofdstam IIA/IIV","Intern iliacaal: mediaal, tot foramen infrapiriforme","Korte as en morfologie","Apart melden: aantal, zijde, compartiment, mm"],
- rules:[
-  ["≥ 7 mm of mucineus","Verdacht, in obturatorloge of langs arteria iliaca interna = regionaal (cN), ook in TNM 9.1","esgar1","crc","tnm"],
-  ["5–7 mm","Verdacht bij maligne morfologie: rond, heterogeen, verlies vethilus of onregelmatige rand","esgar1"],
-  ["Valkuil obturator","Langwerpige klier direct dorsaal van de distale vena iliaca externa = benigne","esgar1","ogura"],
-  ["Extern iliacaal","Pathologische klier langs arteria of vena iliaca externa = M1","esgar1"]],
- diff:{h:"Liesklieren: ESGAR 2026 en TNM 9.1 verschillen",
-  a:["ESGAR 2026 (leidend)","N alleen als de tumor het anaalkanaal onder de linea dentata ingroeit, anders M1","esgar1"],
-  b:["TNM 9.1","N bij 'laag rectumcarcinoom', zonder grens","tnm"],
-  n:"Distale tumor boven de linea dentata: ESGAR = M1, TNM 9.1 = N. Volg hier ESGAR en benoem het verschil in het verslag."},diffLast:1},
+ do:[
+  ["Zoek obturatorklieren","Lateraal van de hoofdstam IIA/IIV"],
+  ["Zoek intern iliacale klieren","Mediaal, tot het foramen infrapiriforme"],
+  ["Meet de korte as en beoordeel de morfologie"],
+  ["Meld apart","Aantal · zijde · compartiment · mm"]],
+ tilesH:"Verdacht?",
+ tiles:[
+  ["≥ 7 mm of mucineus","verdacht; in obturatorloge of langs a. iliaca interna = regionaal (cN), ook in TNM 9.1",1,"esgar1","crc","tnm"],
+  ["5–7 mm","verdacht bij maligne morfologie: rond, heterogeen, verlies vethilus of onregelmatige rand",0,"esgar1"]],
+ legend:["verdacht bij maligne morfologie","verdacht"],
+ diff:{"h":"Liesklieren: ESGAR 2026 en TNM 9.1 verschillen","a":["ESGAR 2026 (leidend)","N alleen als de tumor het anaalkanaal onder de linea dentata ingroeit, anders M1","esgar1"],"b":["TNM 9.1","N bij 'laag rectumcarcinoom', zonder grens","tnm"],"n":"Distale tumor boven de linea dentata: ESGAR = M1, TNM 9.1 = N. Volg hier ESGAR en benoem het verschil in het verslag."},
+ warn:[
+  ["Langwerpige klier direct dorsaal van de distale v. iliaca externa = benigne","esgar1","ogura"],
+  ["Pathologische klier langs a. of v. iliaca externa = M1","esgar1"]]},
 
-{id:"m",t:"cM en rest van het FOV",seq:["Groot FOV","Alle series"],figs:["jip21","lam6"],lookFirst:1,
- look:["Botten, peritoneum, ovaria","Klieren buiten het regionale gebied","Definitief M-stadium op CT thorax-abdomen"],
- rules:[
-  ["Niet-regionaal (M1)","Arteria iliaca externa · arteria iliaca communis · liesklieren, tenzij ingroei onder de linea dentata","esgar1"],
-  ["Para-aortaal (M1)","Naast de aorta. Een klier vóór de aorta aan de oorsprong van de AMI is regionaal (N)","ra","crccolon"]],
+{id:"m",t:"cM en rest van het FOV",seq:["Groot FOV","Alle series"],figs:["jip21","lam6"],
+ do:[
+  ["Beoordeel botten, peritoneum en ovaria"],
+  ["Zoek klieren buiten het regionale gebied","A. iliaca externa · a. iliaca communis · para-aortaal · liesklieren, tenzij ingroei onder de linea dentata","esgar1"],
+  ["Bepaal het definitieve M-stadium op CT thorax-abdomen"]],
  tilesH:"M-categorie volgens TNM 9.1",
  tiles:[
   ["M1a","1 orgaan of locatie, geen peritoneum",0,"tnm"],
   ["M1b","≥ 2 organen of locaties, geen peritoneum",0,"tnm"],
   ["M1c1","alleen peritoneaal",0,"tnm"],
   ["M1c2","peritoneaal + andere locaties",0,"tnm"]],
+ warn:[
+  ["Klier vóór de aorta aan de oorsprong van de AMI = regionaal (N); naast de aorta = M1","ra","crccolon"]],
  note:["ESGAR 2026 verdeelt cM niet onder. Gebruik de TNM 9.1-onderverdeling en benoem dat het TNM 9.1 is.","esgar1"]},
 
 {id:"rep",t:"Verslag",figs:["es1tpl","refs"],
+ tilesH:"Lokaal gevorderd = ten minste één van",
+ tiles:[
+  ["cT4b","doorgroei in orgaan of structuur",1],
+  ["MRF+","≤ 1 mm",1],
+  ["Laterale klier","pathologisch (≥ 7 mm)",1],
+  ["EMVI+","graad 3–4",1],
+  ["TD","tumordepositie(s)",1]],
  repH:"Moet in het verslag",
  rep:["Kwaliteit van het onderzoek","Relatie sigmoid take-off; afstand tot ARJ; relatie met de peritoneale omslagplooi","Lengte, klokposities, vorm, mucineus","cT met diepte in mm; laag: sfincters, 'anal+'","MRF: afstand, oorzaak, locatie (ook bij cT4)","EMVI","Tumordeposities (apart beschreven)","cN met zekerheid, hoogste klier","Laterale klieren: aantal, zijde, compartiment, mm","Niet-regionale klieren / overige bevindingen","Conclusie volgens ESGAR: cTNM, MRF, EMVI, TD (ook apart), laterale klieren; benoem waar TNM 9.1 afwijkt"],
- tilesH:"Lokaal gevorderd = ten minste één van",
- tiles:[["cT4b","doorgroei in orgaan of structuur",1],["MRF+","≤ 1 mm",1],["Laterale klier","pathologisch (≥ 7 mm)",1],["EMVI+","graad 3–4",1],["TD","tumordepositie(s)",1]],
  note:["Definitie van de CRC-richtlijn.","crclg"],
  tnm:[
   ["TD = aparte descriptor; TD1 verhoogt het stadium","Verschilt: TD tellen mee voor cN en worden apart beschreven","x"],
@@ -224,42 +267,52 @@ const PRIMARY=[
 const RESTAGE=[
 {id:"rtech",t:"Techniek en vergelijking",seq:["Zelfde protocol","DWI (verplicht)","Uitgangs-MRI ernaast"],figs:["lam1","lam9"],
  one:"Beoordeel altijd naast de uitgangs-MRI.",
- look:["Micro-klysma vooraf","DWI in hetzelfde vlak als ax T2","Ax T2 in dezelfde angulatie als de uitgangs-MRI","Zoek het oorspronkelijke tumorbed op"],
- rules:[
+ do:[
+  ["Leg de uitgangs-MRI ernaast","Zoek het oorspronkelijke tumorbed op"],
+  ["Controleer ax T2","Zelfde angulatie als de uitgangs-MRI"],
+  ["Controleer DWI","Verplicht, in hetzelfde vlak als ax T2","esgar2"],
+  ["Micro-klysma vooraf gegeven?","Aanbevolen: minder susceptibiliteitsartefact op DWI","esgar2"]],
+ info:[
   ["Timing","6–8 weken na chemoradiatie · 10–12 weken na kort schema radiotherapie · 3 weken na de laatste kuur systemische therapie. Lokaal of studieprotocol gaat voor","crcre"],
-  ["DWI","Verplicht voor responsbeoordeling","esgar2"],
-  ["Micro-klysma","Aanbevolen: minder susceptibiliteitsartefact op DWI","esgar2"],
   ["Stadium","ycTNM","esgar2"]]},
 
 {id:"rt2",t:"T2: fibrose of resttumor",seq:["Ax T2","Sag T2"],figs:["lam2","jip22","jip24","bog13","lam5"],
  one:"Laag signaal = fibrose · intermediair signaal = verdacht voor resttumor.",
- look:["Tumorbed: laag of intermediair signaal?","Normale tweelaagse wand?","Fibrose homogeen, of met intermediair signaal erin?","Hoogte, lengte en klokpositie van de rest, inclusief fibrose"],
- rules:[
-  ["Tweelaagse wand","Suggestief voor complete respons","esgar2"],
-  ["Homogene fibrose","Hypointens, zonder isointense massa: (bijna) complete respons","esgar2"],
-  ["Primair mucineus","Hogere kans op resttumor (minder fibrose, DWI beperkt, mucine met of zonder tumorcellen niet te onderscheiden); watch-and-wait zeldzaam, altijd MDO","esgar2"],
-  ["Mucineuze degeneratie","Bij een primair niet-mucineuze tumor ≠ non-respons","esgar2"]]},
+ do:[
+  ["Signaal in het tumorbed?","Laag · intermediair"],
+  ["Is er een normale tweelaagse wand?","Suggestief voor complete respons","esgar2"],
+  ["Is de fibrose homogeen?","Homogeen hypointens, zonder isointense massa: (bijna) complete respons","esgar2"],
+  ["Meet de rest, inclusief fibrose","Hoogte · lengte · klokpositie"]],
+ warn:[
+  ["Primair mucineus: hogere kans op resttumor (minder fibrose, DWI beperkt, mucine met of zonder tumorcellen niet te onderscheiden); watch-and-wait zeldzaam, altijd MDO","esgar2"],
+  ["Mucineuze degeneratie bij een primair niet-mucineuze tumor ≠ non-respons","esgar2"]]},
 
 {id:"rdwi",t:"DWI",seq:["DWI b ≥ 800","ADC","Ax T2"],figs:["lam10","lam7","lam8","lam9"],
  one:"Hoog signaal op hoge b-waarde in het tumorbed is verdacht.",
- look:["Focaal hoog signaal op hoge b-waarde, passend bij het tumorbed op T2","T2 en DWI altijd samen beoordelen, met de endoscopie erbij","Ontsteking of ulceratie kan ook hoog signaal geven"],
- rulesH:"Valkuilen",
- rules:[
-  ["T2-shine-through","Vocht in het lumen: stervormig signaal, hoog op ADC","lam19"],
-  ["Laag ADC door fibrose","Donker op ADC én op hoge b-waarde: geen tumor","lam19","lam17"],
-  ["Susceptibiliteit","Gas in het rectum geeft vals hoog signaal langs de wand","lam19"]]},
+ do:[
+  ["Zoek focaal hoog signaal op hoge b-waarde","Passend bij het tumorbed op T2"],
+  ["Beoordeel T2 en DWI samen","Met de endoscopie erbij"]],
+ warnH:"Valkuilen",
+ warn:[
+  ["Ontsteking of ulceratie kan ook hoog signaal geven"],
+  ["T2-shine-through: vocht in het lumen geeft stervormig signaal, hoog op ADC","lam19"],
+  ["Laag ADC door fibrose: donker op ADC én op hoge b-waarde = geen tumor","lam19","lam17"],
+  ["Susceptibiliteit: gas in het rectum geeft vals hoog signaal langs de wand","lam19"]]},
 
 {id:"rresp",t:"Responscategorie",seq:["T2 + DWI"],figs:["es2resp","jip22","jip23","jip24","lam10"],
  one:"Watch-and-wait alleen in het MDO, samen met rectaal toucher en endoscopie.",
+ do:[
+  ["Combineer T2 en DWI","Kies één responscategorie hieronder"],
+  ["Twijfel of bijna complete respons?","Tweede restaging (MRI + endoscopie) na 6–12 weken. CRC-richtlijn: na nogmaals 6 weken","esgar2","crcww"]],
+ tilesH:"Kies de responscategorie",
  tiles:[
   ["Complete respons","normale tweelaagse wand of homogene fibrose, geen focale restrictie",0,"esgar2"],
   ["Bijna complete respons","overwegend homogene fibrose, met of zonder kleine haardjes restrictie",0,"esgar2"],
   ["Kleine resttumor","heterogene fibrose met intermediair signaal, met of zonder focale restrictie",0,"esgar2"],
   ["Grote resttumor","solide massa met diffusierestrictie",1,"esgar2"]],
  legend:["mogelijk orgaansparing, mits geen evidente ycN+","radicale resectie waarschijnlijk (ook bij evidente ycN+)"],
- rules:[
-  ["Twijfel of bijna complete respons","Tweede restaging (MRI + endoscopie) na 6–12 weken. CRC-richtlijn: na nogmaals 6 weken","esgar2","crcww"],
-  ["mrTRG","Alleen grove maat (goede of slechte respons), herkent een complete respons niet. Niet in het verslag","esgar2"]],
+ warn:[
+  ["mrTRG is alleen een grove maat (goede of slechte respons) en herkent een complete respons niet. Niet in het verslag","esgar2"]],
  extraH:"Bijna complete respons: geen eenduidige definitie. Volg ESGAR; elders lees je:",
  extra:[
   ["CRC-richtlijn","Minimale restafwijkingen bij rectaal toucher, endoscopie en MRI, zonder evident pathologische klieren","crcww"],
@@ -270,36 +323,49 @@ const RESTAGE=[
 
 {id:"rt",t:"ycT en ycMRF",seq:["Ax T2","Cor T2 (laag)"],figs:["lam4","lam3","es2resp"],
  one:"Alleen bij resttumor: schat de maximale uitbreiding, inclusief fibrose.",
- look:["(Bijna) complete respons: geen ycT vermelden","Kleine resttumor: vooral ycMRF en ycEMVI","Grote resttumor: ook ycT1-2 · ycT3ab · ycT3cd · ycT4a · ycT4b","Lage tumor: betrokken sfincterlagen, door fibrose of door tumor?"],
- rules:[
-  ["ycMRF+","≤ 1 mm van resttumor, fibrose met mogelijke resttumor, ycEMVI, TD of irregulaire klier; noteer de klokpositie","esgar2"],
-  ["ycMRF–","Vetlaag teruggekomen tussen tumor en MRF","esgar2"],
-  ["Twijfel","Persisterende stranding tot aan de MRF","esgar2"],
-  ["DWI","Voor wel of geen resttumor, niet voor de ycT-categorie. Kan ycMRF+ bevestigen","esgar2"]],
- warn:["Fibrose geeft vaak overstadiëring, vooral bij ypT0–2"],warnSrc:["crcre"]},
+ do:[
+  ["(Bijna) complete respons: geen ycT vermelden"],
+  ["Kleine resttumor: vooral ycMRF en ycEMVI"],
+  ["Grote resttumor: vermeld ook de ycT","ycT1-2 · ycT3ab · ycT3cd · ycT4a · ycT4b"],
+  ["Lage tumor: betrokken sfincterlagen door fibrose of door tumor?"],
+  ["Bepaal de ycMRF","Noteer oorzaak en klokpositie"]],
+ tilesH:"Kies de ycMRF",
+ tiles:[
+  ["ycMRF–","vetlaag teruggekomen tussen tumor en MRF",0,"esgar2"],
+  ["Twijfel","persisterende stranding tot aan de MRF",0,"esgar2"],
+  ["ycMRF+","≤ 1 mm van resttumor, fibrose met mogelijke resttumor, ycEMVI, TD of irregulaire klier",1,"esgar2"]],
+ warn:[
+  ["DWI is voor wel of geen resttumor, niet voor de ycT-categorie. DWI kan ycMRF+ bevestigen","esgar2"],
+  ["Fibrose geeft vaak overstadiëring, vooral bij ypT0–2","crcre"]]},
 
 {id:"remvi",t:"ycEMVI",seq:["Ax T2","DWI"],figs:["kim4","kim5","bog11"],
  one:"Zelfde EMVI-gradering als bij de uitgangs-MRI.",
+ do:[
+  ["Vergelijk elk vat met de uitgangs-MRI"],
+  ["Is het vat nu dun met laag signaal?","Respons"],
+  ["Nog verbreed met tumorsignaal?","DWI kan ycEMVI+ bevestigen","esgar2"]],
+ tilesH:"Kies ycEMVI– of ycEMVI+",
  tiles:[
   ["ycEMVI–","geen EMVI op de uitgangs-MRI, of verdwenen",0,"esgar2"],
-  ["ycEMVI+","persisterend tumorsignaal op de plek van de primaire EMVI",1,"esgar2"]],
- look:["Vergelijk elk vat met de uitgangs-MRI","Vat nu dun met laag signaal (respons)?","Nog verbreed met tumorsignaal?"],
- rules:[["DWI","Kan ycEMVI+ bevestigen","esgar2"]]},
+  ["ycEMVI+","persisterend tumorsignaal op de plek van de primaire EMVI",1,"esgar2"]]},
 
 {id:"rn",t:"ycN, TD en laterale klieren",seq:["Ax T2"],figs:["es2n","lam11","bog12"],
- one:"Herbeoordeel de klieren en TD die op de uitgangs-MRI verdacht waren.",
+ do:[
+  ["Herbeoordeel de klieren en TD die op de uitgangs-MRI verdacht waren"],
+  ["Mesorectaal: welke verdachte klieren zijn nog ≥ 5 mm?","Afkapwaarde 5 mm (korte as) mag, met beperkingen; beoordeel samen met de luminale respons. Bij luminale complete respons niet te strikt (ypT0: ~7% ypN+). Twijfel: test of time na 6–12 weken","esgar2"],
+  ["TD: verandering in grootte en aspect"],
+  ["Lateraal: beschrijf de verandering in grootte en morfologie","Geen afkapwaarde na behandeling; beslissing in het MDO","esgar2"]],
+ tilesH:"Kies de ycN-categorie",
  tiles:[
   ["ycN0","geen klieren meer, of alleen < 5 mm",0,"esgar2"],
   ["Mogelijk ycN+","restklier ≥ 5 mm of met mucineus signaal; correleer met tumorrespons",1,"esgar2"],
   ["ycN+","evident maligne restklier",1,"esgar2"]],
  legend:["benigne","verdacht"],
- look:["Mesorectaal: welke verdachte klieren zijn nog ≥ 5 mm?","TD: verandering in grootte en aspect","Lateraal: beschrijf verandering in grootte (en morfologie)"],
- rules:[
-  ["≥ 5 mm","Afkapwaarde 5 mm (korte as) mag, met beperkingen; beoordeel samen met de luminale respons. Bij luminale complete respons niet te strikt (ypT0: ~7% ypN+). Twijfel: test of time na 6–12 weken","esgar2"],
-  ["Laterale klieren","Geen afkapwaarde na behandeling; beschrijf de verandering, beslissing in het MDO","esgar2"],
+ info:[
   ["Ogura '19","Primair ≥ 7 mm en na behandeling > 4 mm: lateraal recidief (5 jr) intern iliacaal 52% vs obturator 10%; krimp tot ≤ 4 mm: geen laterale recidieven (3 jr)","ogura"]]},
 
-{id:"rrep",t:"Verslag",figs:["es2tpl","refs"],one:"Checklist voor het restagingverslag.",
+{id:"rrep",t:"Verslag",figs:["es2tpl","refs"],
+ one:"Checklist voor het restagingverslag.",
  repH:"Moet in het verslag",
  rep:["Vergelijking met de uitgangs-MRI (datum)","Responscategorie: (bijna) complete / kleine / grote resttumor","Rest: hoogte ARJ, lengte, klok (inclusief fibrose); geschatte tumorgrootte daarbinnen","Mucineus: rest van mucineuze tumor, of mucineuze degeneratie","ycT (alleen bij resttumor)","Laag: sfincters, betrokken lagen","ycMRF (oorzaak, klokpositie) en ycEMVI","ycN met zekerheid; TD apart","Laterale en niet-regionale klieren: vóór en na (mm)","Overig FOV: nieuwe klieren (extern iliacaal/lies), bot, peritoneum","Conclusie in ycTNM"]}
 ];

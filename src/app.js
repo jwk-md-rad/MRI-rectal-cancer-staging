@@ -19,18 +19,20 @@ const h3=t=>t?`<h3>${esc(t)}</h3>`:"";
 const list=a=>`<ul class="look">${a.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`;
 const tiles=(a,legend)=>`<div class="tiles${legend?" c":""}">${a.map(([k,v,hi,...src])=>`<div class="${hi?"hi":""}"><b>${esc(k)}</b><span>${esc(v)}</span>${src.length?`<span class="tsrc">${badges(src)}</span>`:""}</div>`).join("")}</div>${legend?`<p class="legend"><span><i></i>${esc(legend[0])}</span><span><i class="hi"></i>${esc(legend[1])}</span></p>`:""}`;
 const note=([t,...src])=>`<p class="q">${esc(t)}${badges(src)}</p>`;
+const chips=t=>{const parts=t.split(" · ").map(x=>/^[A-Z][a-zë-ï]/.test(x)?x[0].toLowerCase()+x.slice(1):x);return parts.length>1&&parts.every(x=>x.length<=34)?`<span class="chips">${parts.map(x=>`<i>${esc(x)}</i>`).join("")}</span>`:`<span class="dt">${esc(t)}</span>`};
+const doList=a=>`<ol class="do">${a.map(([k,v,...src])=>`<li><span class="dn" aria-hidden="true"></span><div><b>${esc(k)}</b>${v?chips(v):""}${src.length?`<span class="dsrc">${badges(src)}</span>`:""}</div></li>`).join("")}</ol>`;
 function sheet(st,i){
- const T=st.tiles?`<div>${h3(st.tilesH)}${tiles(st.tiles,st.legend)}${st.note?note(st.note):""}</div>`:"";
+ const T=st.tiles?`<div class="pick">${st.tilesH?`<h3><span aria-hidden="true">→</span> ${esc(st.tilesH)}</h3>`:""}${tiles(st.tiles,st.legend)}${st.note?note(st.note):""}</div>`:"";
  const D=st.diff?`<div class="diff"><h3>${esc(st.diff.h)}</h3><div class="dc">${[st.diff.a,st.diff.b].map(([t,v,...src])=>`<div><i>${esc(t)}</i><p>${esc(v)}</p>${badges(src)}</div>`).join("")}</div><p class="dn">${esc(st.diff.n)}</p></div>`:"";
  const N=st.tnm?`<div class="diff"><h3>TNM 9.1 (UICC-9.1.2027): wat is nieuw, en wat zegt ESGAR 2026?</h3><table class="crit tnm"><thead><tr><th scope="col">Nieuw in TNM 9.1</th><th scope="col">ESGAR 2026 (leidend)</th></tr></thead><tbody>${st.tnm.map(r=>`<tr><td>${esc(r[0])}</td><td><b class="${r[2]}">${esc(r[1])}</b></td></tr>`).join("")}</tbody></table><p class="q">Volg ESGAR; benoem TNM 9.1 waar het afwijkt.${badges(["tnm","esgar1"])}</p></div>`:"";
  const O=st.outcome?`<div class="outc"><h3>→ ${esc(st.outcome.h)}${badges([st.outcome.src])}</h3>${tiles(st.outcome.tiles)}</div>`:"";
- const L=st.look?`<div>${h3("Wat beoordeel je")}${list(st.look)}</div>`:"";
+ const L=st.do?`<div>${h3("Zo beoordeel je")}${doList(st.do)}</div>`:"";
  const P=st.rep?`<div>${h3(st.repH)}${list(st.rep)}</div>`:"";
- const table=(t,a)=>a?`<div>${h3(t)}<table class="crit"><tbody>${a.map(([k,v,...src])=>`<tr><th scope="row">${esc(k)}</th><td>${esc(v)}${badges(src)}</td></tr>`).join("")}</tbody></table></div>`:"";
- const C=table(st.rulesH||"Criteria",st.rules)+table(st.extraH,st.extra);
- const W=st.warn?`<div class="warn"><b>Let op</b><ul>${st.warn.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>${badges(st.warnSrc||[])}</div>`:"";
+ const table=(t,a)=>a?`<div class="info">${h3(t)}<table class="crit"><tbody>${a.map(([k,v,...src])=>`<tr><th scope="row">${esc(k)}</th><td>${esc(v)}${badges(src)}</td></tr>`).join("")}</tbody></table></div>`:"";
+ const W=st.warn?`<div class="warn"><b>${esc(st.warnH||"Let op")}</b><ul>${st.warn.map(([t,...src])=>`<li>${esc(t)}${badges(src)}</li>`).join("")}</ul></div>`:"";
+ const I=table("Achtergrond",st.info)+table(st.extraH,st.extra);
  const Dq=st.diffLast?"":D,Dl=st.diffLast?D:"";
- const body=st.rep?[P,T,N]:st.lookFirst?[L,st.id==="m"?C+T:T,O,Dq,st.id==="m"?"":C,Dl,W]:[T,L,C,D,W];
+ const body=st.rep?[P,T,N]:[L,T,O,Dq,W,Dl,I];
  return`<div class="anim"><div class="num" aria-hidden="true">${num(i)}</div><h1>${esc(st.t)}</h1>${st.one?`<p class="one">${esc(st.one)}</p>`:""}${st.seq?`<div class="seq">${st.seq.map(x=>`<span>${esc(x)}</span>`).join("")}</div>`:""}${body.join("")}</div>`}
 
 /* beeldvak */
