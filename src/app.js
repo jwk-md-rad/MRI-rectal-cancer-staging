@@ -1,4 +1,4 @@
-const TR={p:{name:"Primaire staging",desc:"Eerste MRI bij een nieuw rectumcarcinoom.",steps:PRIMARY,pic:"san13"},r:{name:"Restaging na (chemo)radiatie",desc:"MRI na (chemo)radiatie of TNT, vergeleken met de uitgangs-MRI.",steps:RESTAGE,pic:"jip22"}};
+const TR={p:{name:"Primaire staging",desc:"Eerste MRI bij een nieuw rectumcarcinoom.",steps:PRIMARY,pic:"san13"},r:{name:"Restaging na neoadjuvante behandeling",desc:"MRI na (chemo)radiatie, TNT of systemische therapie, vergeleken met de uitgangs-MRI.",steps:RESTAGE,pic:"jip22"}};
 
 /* toestand */
 const KEY="rcmri4";
